@@ -63,6 +63,8 @@
             <m:datePicker id="preReservaValidaAte" label="#{msg['pre.reserva.valida.ate']}"
                           value="#{contratoController.preReservaValidaAte}" pattern="dd/MM/yyyy HH:mm"
                           showTime="true" required="true"/>
+            <m:inputTextarea id="condicoesPagamento" label="#{msg['condicoes.pagamento']}"
+                             value="#{contratoController.editForm.condicoesPagamento}" rows="5"/>
             <m:inputTextarea id="regras" label="#{msg['regras.contrato']}"
                              value="#{contratoController.editForm.regras}" rows="5"/>
             <m:inputTextarea id="observacoes" label="#{msg['observacoes']}"

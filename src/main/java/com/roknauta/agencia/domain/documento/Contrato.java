@@ -45,4 +45,7 @@ public class Contrato extends DocumentoViagem {
     @Column(columnDefinition = "clob")
     private String regras;
 
+    @Column(columnDefinition = "clob")
+    private String condicoesPagamento;
+
 }

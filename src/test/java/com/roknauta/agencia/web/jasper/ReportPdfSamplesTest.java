@@ -75,6 +75,8 @@ class ReportPdfSamplesTest {
         ContratoDTO contrato = new ContratoDTO();
         DadosRelatoriosTeste.preencherDocumento(contrato);
         contrato.setOrcamento(orcamento);
+        contrato.setCondicoesPagamento(
+            "AMOSTRA FICTÍCIA: cartão de crédito, 6 parcelas sem juros: 5 parcelas de R$ 1.301,42 e a última de R$ 1.301,40. Total parcelado: R$ 7.808,50. A forma e as condições devem ser confirmadas e aprovadas antes de qualquer pagamento.");
         contrato.setDataDocumento(LocalDate.of(2026, 10, 15));
         contrato.setDataConsultaPrecos(java.time.Instant.parse("2026-10-15T13:00:00Z"));
         contrato.setNumero("CONTRATO-TESTE-2027-001");

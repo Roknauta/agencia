@@ -115,10 +115,7 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
             juntar(linha("Preços consultados em", dataConsultaPrecos),
                 linha("Referência da pré-reserva", referenciaPreReserva),
                 linha("Pré-reserva válida até", preReservaValidaAte)));
-        if (contrato.getOrcamento() != null && contrato.getOrcamento().getPagamento() != null
-            && !contrato.getOrcamento().getPagamento().isBlank()) {
-            adicionar(blocos, "Forma e condições de pagamento", contrato.getOrcamento().getPagamento());
-        }
+        adicionar(blocos, "Forma e condições de pagamento", contrato.getCondicoesPagamento());
         adicionar(blocos, "Passagens aéreas", reservasAereas());
         getTrajetosRodoviarios().forEach(trajeto -> adicionar(blocos, "Passagem rodoviária",
             juntar(linha("Transportadora", trajeto.getTransportadora()),
