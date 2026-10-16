@@ -13,7 +13,7 @@ import java.util.List;
 @Setter
 public abstract class ServicoDTO extends BaseDTO {
 
-    private BigDecimal valor =  BigDecimal.ZERO;
+    private BigDecimal valor = BigDecimal.ZERO;
     private BigDecimal desconto = BigDecimal.ZERO;
     private Moeda moeda = Moeda.BRL;
     private List<TaxaDTO> taxas = new ArrayList<>();
@@ -23,6 +23,6 @@ public abstract class ServicoDTO extends BaseDTO {
 
     public BigDecimal getValorTotal() {
         BigDecimal totalTaxas = taxas.stream().map(TaxaDTO::getValor).reduce(BigDecimal.ZERO, BigDecimal::add);
-        return valor.add(totalTaxas).subtract(desconto==null?BigDecimal.ZERO:desconto);
+        return valor.add(totalTaxas).subtract(desconto == null ? BigDecimal.ZERO : desconto);
     }
 }

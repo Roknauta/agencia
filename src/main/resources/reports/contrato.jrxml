@@ -32,13 +32,16 @@
    <expression><![CDATA[$P{RELATORIO_BLOCOS}]]></expression>
   </element>
  </band></detail>
- <summary height="140" splitType="Stretch">
+ <summary height="175" splitType="Stretch">
   <element kind="staticText" x="0" y="8" width="511" height="36" fontSize="9"><text><![CDATA[Por estarem de acordo com os serviços, valores e condições deste contrato e do Anexo I, as partes assinam.]]></text></element>
   <element kind="line" x="0" y="82" width="235" height="1" forecolor="#243246"/>
   <element kind="line" x="276" y="82" width="235" height="1" forecolor="#243246"/>
-  <element kind="textField" x="0" y="88" width="235" height="32" fontSize="8" textAdjust="StretchHeight"><expression><![CDATA["Contratante: " + java.util.Objects.toString($F{cliente}, "")]]></expression></element>
-  <element kind="textField" x="276" y="88" width="235" height="32" fontSize="8" textAdjust="StretchHeight"><expression><![CDATA["Agência: " + java.util.Objects.toString($F{razaoSocialAgencia}, "")]]></expression></element>
-  <element kind="textField" x="0" y="122" width="511" height="16" fontSize="8"><expression><![CDATA["Data da assinatura: " + java.util.Objects.toString($F{dataAssinatura}, "")]]></expression></element>
+  <element kind="textField" x="0" y="88" width="235" height="32" fontSize="8" textAdjust="StretchHeight"><expression><![CDATA["Contratante: " + java.util.Objects.toString($F{cliente}, "") + "\nNome: ____________________\nCPF: ____________________"]]></expression></element>
+  <element kind="textField" x="276" y="88" width="235" height="32" fontSize="8" textAdjust="StretchHeight"><expression><![CDATA["Agência: " + java.util.Objects.toString($F{razaoSocialAgencia}, "") + "\nRepresentante: ____________________"]]></expression></element>
+  <element kind="textField" x="0" y="122" width="511" height="16" fontSize="8"><expression><![CDATA["Local: ____________________    Data: ____/____/________" ]]></expression></element>
+  <element kind="staticText" x="0" y="141" width="511" height="32" fontSize="7"><text><![CDATA[Assinatura eletrônica: autoria e integridade comprovadas na forma do art. 10, § 2º, da MP 2.200-2/2001. Dispensa de testemunhas em título eletrônico conforme requisitos do art. 784, § 4º, CPC. Assinatura física: duas testemunhas abaixo.]]></text></element>
+  <element kind="staticText" x="0" y="158" width="235" height="16" fontSize="7"><text><![CDATA[Testemunha 1: Nome __________________ CPF ______________]]></text></element>
+  <element kind="staticText" x="276" y="158" width="235" height="16" fontSize="7"><text><![CDATA[Testemunha 2: Nome __________________ CPF ______________]]></text></element>
  </summary>
  <pageFooter height="22">
   <element kind="textField" x="0" y="5" width="430" height="14" fontSize="8" forecolor="#63758A"><expression><![CDATA["Contrato " + java.util.Objects.toString($F{numero}, "") + " | Documento para aceite/assinatura do cliente"]]></expression></element>

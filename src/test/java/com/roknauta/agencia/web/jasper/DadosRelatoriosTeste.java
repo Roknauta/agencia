@@ -67,7 +67,8 @@ public final class DadosRelatoriosTeste {
         orcamento.setAdultos(2);
         orcamento.setCriancas(1);
         orcamento.setBebes(1);
-        orcamento.setPagamento("Pix ou cartão em até 6 vezes");
+        orcamento.setPagamento(
+            "AMOSTRA FICTÍCIA: cartão de crédito, 6 parcelas sem juros: 5 parcelas de R$ 1.301,42 e a última de R$ 1.301,40. Total parcelado: R$ 7.808,50. A forma e as condições devem ser confirmadas e aprovadas antes de qualquer pagamento.");
         orcamento.setServicos(new BigDecimal("100.00"));
         orcamento.setDesconto(new BigDecimal("50.00"));
         return orcamento;
@@ -92,8 +93,7 @@ public final class DadosRelatoriosTeste {
         documento.setHospedagens(List.of(hospedagem()));
         documento.setTransfers(List.of(transfer("Aeroporto → hotel", new BigDecimal("180.00")),
             transfer("Hotel → aeroporto", new BigDecimal("170.00"))));
-        documento.setAlugueis(
-            List.of(aluguel("LOC-101", new BigDecimal("900.00")), aluguel("LOC-102", new BigDecimal("150.00"))));
+        documento.setAlugueis(List.of(aluguel("LOC-101", new BigDecimal("900.00"))));
         documento.setSegurosViagem(List.of(seguro(adulto, crianca)));
         documento.setESims(List.of(esim()));
     }
@@ -111,8 +111,10 @@ public final class DadosRelatoriosTeste {
         trajeto.setBagagens(List.of(bagagem(TipoBagagem.BAGAGEM_DESPACHADA, 1), bagagem(TipoBagagem.BAGAGEM_DE_MAO, 1),
             bagagem(TipoBagagem.ITEM_PESSOAL, 1)));
         trajeto.setValor(new BigDecimal("2600.00"));
-        trajeto.setRegrasCancelamento("Cancelamento sujeito a multa do fornecedor.");
-        trajeto.setRegrasAlteracao("Alteração sujeita à diferença tarifária.");
+        trajeto.setRegrasCancelamento(
+            "Exemplo: cancelamento até 24 horas após a compra sem ônus, se elegível; depois, multa de R$ 450,00 por passageiro mais diferença tarifária, conforme regra fictícia da tarifa. Confirmar regra real do bilhete antes da venda.");
+        trajeto.setRegrasAlteracao(
+            "Exemplo: alteração mediante taxa fictícia de R$ 300,00 por passageiro mais diferença tarifária; confirmar a regra real da companhia e da tarifa.");
         return trajeto;
     }
 
@@ -176,12 +178,16 @@ public final class DadosRelatoriosTeste {
     private static TrajetoRodoviarioDTO trajetoRodoviario() {
         TrajetoRodoviarioDTO trajeto = new TrajetoRodoviarioDTO();
         trajeto.setTransportadora("Viação Exemplo");
-        trajeto.setOrigem(cidade("Lisboa", "Lisboa"));
-        trajeto.setDestino(cidade("Porto", "Porto"));
+        trajeto.setOrigem(paisCidade("Lisboa", "Lisboa", "Portugal", "PT"));
+        trajeto.setDestino(paisCidade("Porto", "Porto", "Portugal", "PT"));
         trajeto.setTerminalEmbarque("Terminal Oriente");
         trajeto.setTerminalDesembarque("Terminal Campanhã");
         trajeto.setCategoria(CategoriaTrajetoRodoviario.EXECUTIVO);
-        trajeto.setLocalizador("BUS-456");
+        trajeto.setLocalizador("BUS-456 (fictício)");
+        trajeto.setRegrasAlteracao(
+            "Exemplo de teste: alteração até 24 horas antes, sujeita à disponibilidade e taxa de EUR 5,00 pela transportadora.");
+        trajeto.setRegrasCancelamento(
+            "Exemplo de teste para trecho em Portugal: cancelamento até 48 horas antes com retenção de 10%; depois, retenção de 50%; no-show sem reembolso, conforme regra fictícia da transportadora. Aplicam-se as regras reais e a legislação do local do serviço.");
         trajeto.setBagagem("1 mala de até 23 kg");
         trajeto.setSaida(DATA_PARTIDA.plusDays(2).atTime(9, 30));
         trajeto.setChegada(DATA_PARTIDA.plusDays(2).atTime(13, 0));
@@ -199,7 +205,7 @@ public final class DadosRelatoriosTeste {
     private static HospedagemDTO hospedagem() {
         HotelDTO hotel = new HotelDTO();
         hotel.setNome("Hotel Central Lisboa");
-        hotel.setCidade(cidade("Lisboa", "Lisboa"));
+        hotel.setCidade(paisCidade("Lisboa", "Lisboa", "Portugal", "PT"));
         hotel.setEndereco("Rua de Exemplo, 100");
         HospedagemDTO hospedagem = new HospedagemDTO();
         hospedagem.setHotelSelecionado(hotel);
@@ -209,7 +215,10 @@ public final class DadosRelatoriosTeste {
         hospedagem.setAcomodacao("Quarto familiar");
         hospedagem.setQuartos(1);
         hospedagem.setRegime(RegimeHospedagem.CAFE_DA_MANHA);
-        hospedagem.setRegrasCancelamento("Cancelamento grátis até 48 horas antes.");
+        hospedagem.setRegrasCancelamento(
+            "Exemplo: cancelamento grátis até 48 horas antes do check-in; depois, cobrança de 1 diária (R$ 225,00); no-show: 100% da hospedagem (R$ 1.800,00). Confirmar política real do hotel.");
+        hospedagem.setRegrasAlteracao(
+            "Exemplo: alteração até 48 horas antes, sujeita à disponibilidade e diferença de tarifa.");
         hospedagem.setIncluidos("Café da manhã e Wi-Fi");
         hospedagem.setNaoIncluidos("Estacionamento");
         hospedagem.setValor(new BigDecimal("1800.00"));
@@ -293,11 +302,16 @@ public final class DadosRelatoriosTeste {
         transfer.setLocalizador("TR-" + valor.intValue());
         transfer.setOrigem(percurso.startsWith("Aeroporto") ? "Aeroporto de Lisboa" : "Hotel Central Lisboa");
         transfer.setDestino(percurso.startsWith("Aeroporto") ? "Hotel Central Lisboa" : "Aeroporto de Lisboa");
-        transfer.setDataHora(DATA_PARTIDA.atTime(12, 0));
+        transfer.setDataHora(
+            percurso.startsWith("Aeroporto") ? DATA_PARTIDA.atTime(12, 0) : DATA_PARTIDA.plusDays(8).atTime(7, 0));
         transfer.setFusoHorario("Europe/Lisbon");
-        transfer.setPassageiros(4);
+        transfer.setPassageiros(2);
         transfer.setObservacoes(percurso);
         transfer.setValor(valor);
+        transfer.setRegrasAlteracao(
+            "Exemplo: alteração sem custo até 24 horas antes; depois, taxa de R$ 50,00, sujeita à disponibilidade. Confirmar regra real do prestador.");
+        transfer.setRegrasCancelamento(
+            "Exemplo: cancelamento sem custo até 24 horas antes; de 24 a 6 horas, retenção de 50%; menos de 6 horas ou no-show, retenção integral. Regra demonstrativa.");
         return transfer;
     }
 
@@ -305,7 +319,7 @@ public final class DadosRelatoriosTeste {
         AluguelVeiculoDTO aluguel = new AluguelVeiculoDTO();
         aluguel.setLocadora(LocadoraVeiculo.LOCALIZA);
         aluguel.setCategoria(CategoriaVeiculo.COMPACTO);
-        aluguel.setCondutores(List.of("Joana Exemplo", "Marcos Exemplo"));
+        aluguel.setCondutores(List.of("Joana Exemplo"));
         aluguel.setLocalizador(localizador);
         aluguel.setLocalRetirada("Aeroporto de Lisboa");
         aluguel.setLocalDevolucao("Aeroporto do Porto");
@@ -317,6 +331,10 @@ public final class DadosRelatoriosTeste {
         aluguel.setFusoHorarioRetirada("Europe/Lisbon");
         aluguel.setFusoHorarioDevolucao("Europe/Lisbon");
         aluguel.setValor(valor);
+        aluguel.setRegrasAlteracao(
+            "Exemplo: alteração sem custo até 48 horas antes, sujeita à disponibilidade e diferença de tarifa.");
+        aluguel.setRegrasCancelamento(
+            "Exemplo: cancelamento sem custo até 48 horas antes; depois, cobrança de uma diária (R$ 300,00); no-show conforme termos da locadora. Confirmar condições reais e caução.");
         return aluguel;
     }
 
@@ -330,6 +348,9 @@ public final class DadosRelatoriosTeste {
         seguro.setFimVigencia(DATA_PARTIDA.plusDays(8));
         seguro.setValor(new BigDecimal("120.00"));
         seguro.setViajantesCobertos(List.of(viajantes));
+        seguro.setRegrasAlteracao("Exemplo: correção de dados até o início da vigência, sujeita à seguradora.");
+        seguro.setRegrasCancelamento(
+            "Exemplo: cancelamento antes da vigência com restituição integral em até 7 dias; após o início, sem restituição salvo previsão da apólice. Confirmar condições reais.");
         return seguro;
     }
 
@@ -343,6 +364,9 @@ public final class DadosRelatoriosTeste {
         esim.setInstrucoesInstalacao("Instalar antes do embarque e ativar ao chegar.");
         esim.setCodigosAtivacao(List.of("LPA:1$SM-DP+$TESTE-001", "LPA:1$SM-DP+$TESTE-002"));
         esim.setQuantidade(2);
+        esim.setRegrasAlteracao("Exemplo: alteração de dados do plano antes da ativação, sujeita à operadora.");
+        esim.setRegrasCancelamento(
+            "Exemplo: cancelamento integral antes da emissão do QR code; depois da emissão/ativação, sem reembolso. Confirmar termos reais da operadora.");
         esim.setValor(new BigDecimal("60.00"));
         return esim;
     }
@@ -354,6 +378,17 @@ public final class DadosRelatoriosTeste {
         viajante.setDocumento(documento);
         viajante.setDataNascimento(nascimento);
         return viajante;
+    }
+
+    private static CidadeDTO paisCidade(String nome, String estado, String nomePais, String siglaPais) {
+        PaisDTO pais = new PaisDTO();
+        pais.setNome(nomePais);
+        pais.setSigla(siglaPais);
+        CidadeDTO dto = new CidadeDTO();
+        dto.setNome(nome);
+        dto.setEstado(estado);
+        dto.setPais(pais);
+        return dto;
     }
 
     private static CidadeDTO cidade(String nome, String estado) {

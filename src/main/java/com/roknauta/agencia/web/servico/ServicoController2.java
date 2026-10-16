@@ -34,7 +34,7 @@ public abstract class ServicoController2<T extends ServicoDTO> extends Controlle
     }
 
     @SuppressWarnings("unchecked")
-    private Class<T> getEditFormClass(){
+    private Class<T> getEditFormClass() {
         Class<?>[] typeArguments = GenericTypeResolver.resolveTypeArguments(getClass(), ServicoController2.class);
         return (Class<T>) typeArguments[0];
     }

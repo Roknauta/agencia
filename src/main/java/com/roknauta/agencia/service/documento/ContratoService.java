@@ -276,7 +276,7 @@ public class ContratoService implements CrudService<ContratoDTO> {
                 "Os viajantes cobertos pelo seguro devem estar incluídos no contrato."));
     }
 
-    public List<ContratoDTO> findByNumero(String numero){
+    public List<ContratoDTO> findByNumero(String numero) {
         return repository.findByNumero(numero).stream().map(mapper::toDTO).toList();
     }
 }

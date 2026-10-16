@@ -74,18 +74,28 @@ class ReportPdfSamplesTest {
         ContratoDTO contrato = new ContratoDTO();
         DadosRelatoriosTeste.preencherDocumento(contrato);
         contrato.setOrcamento(orcamento);
-        contrato.setDataConsultaPrecos(java.time.Instant.parse("2026-10-09T17:00:00Z"));
-        contrato.setReferenciaPreReserva("PR-123456");
-        contrato.setPreReservaValidaAte(java.time.Instant.parse("2026-10-10T18:00:00Z"));
+        contrato.setDataDocumento(LocalDate.of(2026, 10, 15));
+        contrato.setDataConsultaPrecos(java.time.Instant.parse("2026-10-15T13:00:00Z"));
+        contrato.setNumero("CONTRATO-TESTE-2027-001");
+        contrato.setReferenciaPreReserva("PR-PT-2027-0210-TESTE");
+        contrato.setPreReservaValidaAte(java.time.Instant.parse("2026-10-16T16:00:00Z"));
         AgenciaDTO agencia = new AgenciaDTO();
-        agencia.setRazaoSocial("Agência de Teste Ltda.");
-        agencia.setCnpj("12.345.678/0001-90");
-        agencia.setEmail("teste@agencia.com.br");
+        agencia.setRazaoSocial("JBD Viagens Ltda. (dados demonstrativos)");
+        agencia.setNomeFantasia("JBD Viagens");
+        agencia.setCnpj("00.000.000/0001-00 (fictício)");
+        agencia.setEndereco("Av. Afonso Pena, 1500, sala 804, Belo Horizonte/MG (fictício)");
+        agencia.setEmail("atendimento@agencia-teste.example");
+        agencia.setTelefone("(31) 3333-4444 (fictício)");
+        agencia.setRepresentante("Mariana Oliveira (fictícia)");
+        agencia.setCadastur("00.000000.00.0000 (fictício)");
+        agencia.setHorario("Segunda a sexta, 9h às 18h (demonstrativo)");
+        agencia.setUrgencia("Plantão 24h (31) 99999-8888 (fictício)");
         CidadeDTO cidadeAgencia = new CidadeDTO();
         cidadeAgencia.setFusoHorario("America/Sao_Paulo");
         agencia.setCidade(cidadeAgencia);
         byte[] pdfContrato = JasperUtils.gerarContratoPdf(new ContratoRelatorioDTO(contrato, agencia), Map.of());
         gravar(diretorio.resolve("contrato-teste.pdf"), pdfContrato);
+        gravar(Path.of("target", "contrato-teste-completo-2027.pdf"), pdfContrato);
 
         assertTrue(pdfOrcamento.length > 1000);
         assertTrue(pdfEmissao.length > 1000);
@@ -113,7 +123,7 @@ class ReportPdfSamplesTest {
         assertTrue(textoOrcamentoNormalizado.contains("1MaladeMão"), textoOrcamento);
         assertTrue(textoOrcamentoNormalizado.contains("1ItemPessoal"), textoOrcamento);
         assertTrue(textoContratoNormalizado.contains("Passagensaéreas"), textoContratoNormalizado);
-        assertTrue(textoContratoNormalizado.contains("PR-123456"), textoContratoNormalizado);
+        assertTrue(textoContratoNormalizado.contains("PR-PT-2027-0210-TESTE"), textoContratoNormalizado);
         assertTrue(textoEmissao.contains("CTR-2026-001"), textoEmissao);
         assertTrue(textoEmissao.contains("TRAJETOAÉREO—IDA"), textoEmissao);
         assertTrue(textoEmissao.contains("TRAJETOAÉREO—VOLTA"), textoEmissao);
@@ -127,11 +137,12 @@ class ReportPdfSamplesTest {
         assertTrue(textoContratoNormalizado.contains("eSIM"), textoContratoNormalizado);
         assertTrue(textoContratoNormalizado.contains("Valor total dos serviços".replaceAll("\\s+", "")),
             textoContratoNormalizado);
-        assertTrue(textoContratoNormalizado.contains("R$7.958,50"), textoContratoNormalizado);
-        assertTrue(textoContratoNormalizado.contains("regrasespecíficasaplicáveisaotransporteeaocasoconcreto."),
+        assertTrue(textoContratoNormalizado.contains("R$7.808,50"), textoContratoNormalizado);
+        assertTrue(textoContratoNormalizado.contains("setemiloitocentoseoitoreaisecinquentacentavos"),
             textoContratoNormalizado);
-        assertTrue(textoContratoNormalizado.contains("Outrosserviçosrodoviáriosobservarãosuaregulamentaçãoprópria."),
-            textoContratoNormalizado);
+        assertTrue(textoContratoNormalizado.contains("6parcelassemjuros"), textoContratoNormalizado);
+        assertTrue(textoContratoNormalizado.contains("Nosserviçosrodoviários"), textoContratoNormalizado);
+        assertTrue(textoContratoNormalizado.contains("Documentodemonstrativopararevisão"), textoContratoNormalizado);
     }
 
     private static void gravar(Path caminho, byte[] conteudo) throws Exception {

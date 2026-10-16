@@ -75,7 +75,7 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
             urgenciaAgencia = agencia.getUrgencia();
         }
         clausulas = carregarClausulas();
-        conteudoContrato = montarConteudoContrato();
+        conteudoContrato = montarConteudoContrato(contrato);
     }
 
     private ZoneId obterFusoHorario(AgenciaDTO agencia) {
@@ -91,13 +91,17 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
         return instante == null ? null : DATA_HORA.withZone(fusoHorario).format(instante);
     }
 
-    private List<BlocoTextoRelatorioDTO> montarConteudoContrato() {
+    private List<BlocoTextoRelatorioDTO> montarConteudoContrato(ContratoDTO contrato) {
         List<BlocoTextoRelatorioDTO> blocos = new ArrayList<>();
+        adicionar(blocos, "AMOSTRA DE TESTE — DADOS E CONDIÇÕES FICTÍCIOS",
+            "Documento demonstrativo para revisão. Não é oferta, reserva, contrato para assinatura nem instrução de pagamento. Dados, empresas, fornecedores, documentos, localizadores, regras e valores foram inventados para teste.");
         adicionar(blocos, "Dados da agência",
             juntar(linha("Razão social", razaoSocialAgencia), linha("CNPJ", cnpjAgencia),
                 linha("Endereço", enderecoAgencia), linha("Representante", representanteAgencia),
-                linha("CADASTUR", cadasturAgencia), linha("E-mail", emailAgencia), linha("Telefone", telefoneAgencia),
-                linha("Horário de atendimento", horarioAgencia), linha("Urgência", urgenciaAgencia)));
+                linha("CADASTUR", cadasturAgencia), linha("E-mail", emailAgencia),
+                linha("Telefone/WhatsApp", telefoneAgencia), linha("Horário de atendimento", horarioAgencia),
+                linha("Plantão durante a viagem", telefoneAgencia == null || telefoneAgencia.isBlank() ? urgenciaAgencia
+                    : "Ligue para " + telefoneAgencia)));
         adicionar(blocos, "Viajantes",
             getViajantes().stream().map(viajante -> juntar(linha("Nome", viajante.getNome()),
                 linha("Tipo de documento", viajante.getTipoDocumento()), linha("Documento", viajante.getDocumento()),
@@ -107,6 +111,10 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
             juntar(linha("Preços consultados em", dataConsultaPrecos),
                 linha("Referência da pré-reserva", referenciaPreReserva),
                 linha("Pré-reserva válida até", preReservaValidaAte)));
+        if (contrato.getOrcamento() != null && contrato.getOrcamento().getPagamento() != null
+            && !contrato.getOrcamento().getPagamento().isBlank()) {
+            adicionar(blocos, "Forma e condições de pagamento", contrato.getOrcamento().getPagamento());
+        }
         adicionar(blocos, "Passagens aéreas", reservasAereas());
         getTrajetosRodoviarios().forEach(trajeto -> adicionar(blocos, "Passagem rodoviária",
             juntar(linha("Transportadora", trajeto.getTransportadora()),
@@ -115,7 +123,9 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
                 linha("Categoria", trajeto.getCategoria()), linha("Localizador", trajeto.getLocalizador()),
                 linha("Terminais",
                     formatarLista(" → ", trajeto.getTerminalEmbarque(), trajeto.getTerminalDesembarque())),
-                linha("Bagagem", trajeto.getBagagem()), linha("Valores", trajeto.getResumoFinanceiro()))));
+                linha("Bagagem", trajeto.getBagagem()), linha("Valores", trajeto.getResumoFinanceiro()),
+                linha("Alterações", trajeto.getRegrasAlteracao()),
+                linha("Cancelamento", trajeto.getRegrasCancelamento()))));
         getHospedagens().forEach(hospedagem -> adicionar(blocos, "Hospedagem",
             juntar(linha("Hotel", hospedagem.getNome()), linha("Cidade", hospedagem.getCidade()),
                 linha("Endereço", hospedagem.getEndereco()), linha("Check-in", hospedagem.getCheckIn()),
@@ -123,35 +133,43 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
                 linha("Quartos", hospedagem.getQuartos()), linha("Regime", hospedagem.getRegime()),
                 linha("Incluídos", hospedagem.getIncluidos()), linha("Não incluídos", hospedagem.getNaoIncluidos()),
                 linha("Cancelamento", hospedagem.getCancelamento()), linha("Localizador", hospedagem.getLocalizador()),
-                linha("Valores", hospedagem.getResumoFinanceiro()))));
+                linha("Valores", hospedagem.getResumoFinanceiro()),
+                linha("Alterações", hospedagem.getRegrasAlteracao()),
+                linha("Cancelamento", hospedagem.getRegrasCancelamento()))));
         getTransfers().forEach(transfer -> adicionar(blocos, "Transfer",
             juntar(linha("Prestador", transfer.getPrestador()), linha("Modalidade", transfer.getTipo()),
                 linha("Percurso", transfer.getResumoPercursos()), linha("Data e hora", transfer.getResumoDatas()),
                 linha("Passageiros", transfer.getPassageiros()), linha("Localizador", transfer.getLocalizador()),
-                linha("Observações", transfer.getObservacoes()), linha("Valores", transfer.getResumoFinanceiro()))));
-        getAlugueis().forEach(aluguel -> adicionar(blocos, "Aluguel de veículo",
-            juntar(linha("Locadora", aluguel.getLocadora()), linha("Categoria", aluguel.getCategoria()),
-                linha("Condutores", aluguel.getCondutor()), linha("Retirada", aluguel.getResumoRetirada()),
-                linha("Local de retirada", aluguel.getLocalRetirada()),
-                linha("Devolução", aluguel.getResumoDevolucao()),
-                linha("Local de devolução", aluguel.getLocalDevolucao()),
-                linha("Localizador", aluguel.getLocalizador()), linha("Coberturas", aluguel.getCoberturas()),
-                linha("Condições", aluguel.getCondicoes()), linha("Valores", aluguel.getResumoFinanceiro()))));
+                linha("Observações", transfer.getObservacoes()), linha("Valores", transfer.getResumoFinanceiro()),
+                linha("Alterações", transfer.getRegrasAlteracao()),
+                linha("Cancelamento", transfer.getRegrasCancelamento()))));
+        getAlugueis().forEach(aluguel -> adicionar(blocos, "Aluguel de veículo", juntar(
+            linha("Locadora", aluguel.getLocadora()), linha("Categoria", aluguel.getCategoria()),
+            linha("Condutores", aluguel.getCondutor()), linha("Retirada", aluguel.getResumoRetirada()),
+            linha("Local de retirada", aluguel.getLocalRetirada()), linha("Devolução", aluguel.getResumoDevolucao()),
+            linha("Local de devolução", aluguel.getLocalDevolucao()), linha("Localizador", aluguel.getLocalizador()),
+            linha("Coberturas", aluguel.getCoberturas()), linha("Condições", aluguel.getCondicoes()),
+            linha("Valores", aluguel.getResumoFinanceiro()), linha("Alterações", aluguel.getRegrasAlteracao()),
+            linha("Cancelamento", aluguel.getRegrasCancelamento()))));
         getSegurosViagem().forEach(seguro -> adicionar(blocos, "Seguro viagem",
             juntar(linha("Seguradora", seguro.getSeguradora()), linha("Plano", seguro.getPlano()),
                 linha("Vigência", formatarLista(" a ", seguro.getInicioVigencia(), seguro.getFimVigencia())),
                 linha("Viajantes cobertos", seguro.getViajantesCobertos()),
                 linha("Resumo da cobertura", seguro.getResumoCobertura()), linha("Apólice", seguro.getNumeroApolice()),
-                linha("Observações", seguro.getObservacoes()), linha("Valores", seguro.getResumoFinanceiro()))));
+                linha("Observações", seguro.getObservacoes()), linha("Valores", seguro.getResumoFinanceiro()),
+                linha("Alterações", seguro.getRegrasAlteracao()),
+                linha("Cancelamento", seguro.getRegrasCancelamento()))));
         getESims().forEach(esim -> adicionar(blocos, "eSIM",
             juntar(linha("Operadora", esim.getOperadora()), linha("Plano", esim.getPlano()),
                 linha("Franquia de dados", esim.getFranquiaDados()), linha("Cobertura", esim.getCobertura()),
                 linha("Duração", esim.getDuracaoDias() == null ? null : esim.getDuracaoDias() + " dias"),
                 linha("Quantidade", esim.getQuantidade()), linha("Observações", esim.getObservacoes()),
-                linha("Valores", esim.getResumoFinanceiro()))));
+                linha("Valores", esim.getResumoFinanceiro()), linha("Alterações", esim.getRegrasAlteracao()),
+                linha("Cancelamento", esim.getRegrasCancelamento()))));
         BigDecimal total = totalServicos();
         if (total.signum() > 0) {
-            adicionar(blocos, "Valor total dos serviços", linha("Total", total));
+            adicionar(blocos, "Valor total dos serviços",
+                juntar(linha("Total", total), linha("Total por extenso", valorPorExtenso(total))));
         }
         blocos.addAll(clausulas);
         return blocos;
@@ -196,6 +214,74 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
 
     private static BigDecimal somar(BigDecimal total, List<BigDecimal> valores) {
         return total.add(valores.stream().filter(Objects::nonNull).reduce(BigDecimal.ZERO, BigDecimal::add));
+    }
+
+    private static String valorPorExtenso(BigDecimal valor) {
+        long reais = valor.setScale(2, java.math.RoundingMode.HALF_UP).longValue();
+        int centavos =
+            valor.setScale(2, java.math.RoundingMode.HALF_UP).remainder(BigDecimal.ONE).movePointRight(2).intValue();
+        StringBuilder texto = new StringBuilder();
+        if (reais > 0) {
+            texto.append(numeroPorExtenso(reais)).append(reais == 1 ? " real" : " reais");
+        }
+        if (centavos > 0) {
+            if (!texto.isEmpty()) {
+                texto.append(" e ");
+            }
+            texto.append(numeroPorExtenso(centavos)).append(centavos == 1 ? " centavo" : " centavos");
+        }
+        return texto.isEmpty() ? "zero real" : texto.toString();
+    }
+
+    private static String numeroPorExtenso(long numero) {
+        if (numero < 0 || numero >= 1_000_000_000) {
+            return Long.toString(numero);
+        }
+        if (numero < 1000) {
+            return centenasPorExtenso((int) numero);
+        }
+        long milhares = numero / 1000;
+        int resto = (int) (numero % 1000);
+        String prefixo = milhares == 1 ? "mil" : numeroPorExtenso(milhares) + " mil";
+        if (resto == 0) {
+            return prefixo;
+        }
+        return prefixo + (resto < 100 || resto % 100 == 0 ? " e " : " ") + centenasPorExtenso(resto);
+    }
+
+    private static String centenasPorExtenso(int numero) {
+        String[] unidades = {"zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"};
+        String[] especiais =
+            {"dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"};
+        String[] dezenas =
+            {"", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"};
+        String[] centenas = {"", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos",
+            "setecentos", "oitocentos", "novecentos"};
+        if (numero == 100) {
+            return "cem";
+        }
+        int centena = numero / 100;
+        int dezenaUnidade = numero % 100;
+        StringBuilder texto = new StringBuilder();
+        if (centena > 0) {
+            texto.append(centenas[centena]);
+        }
+        if (dezenaUnidade > 0) {
+            if (!texto.isEmpty()) {
+                texto.append(" e ");
+            }
+            if (dezenaUnidade < 10) {
+                texto.append(unidades[dezenaUnidade]);
+            } else if (dezenaUnidade < 20) {
+                texto.append(especiais[dezenaUnidade - 10]);
+            } else {
+                texto.append(dezenas[dezenaUnidade / 10]);
+                if (dezenaUnidade % 10 > 0) {
+                    texto.append(" e ").append(unidades[dezenaUnidade % 10]);
+                }
+            }
+        }
+        return texto.toString();
     }
 
     private static String dataHora(java.time.LocalDateTime dataHora) {
