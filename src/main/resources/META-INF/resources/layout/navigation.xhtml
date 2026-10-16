@@ -3,6 +3,9 @@
 <!--    <p:panel id="navigation" header="#{msg['interface.menu.principal']}">-->
         <p:panelMenu multiple="true">
             <p:submenu label="#{msg['cadastro.menu']}" expanded="true">
+                <p:menuitem value="#{msg['cliente']}" outcome="/crud/cliente" icon="pi pi-user"
+                            styleClass="#{view.viewId eq '/crud/cliente.xhtml' ? 'menu-atual' : ''}"
+                            pt:aria-current="#{view.viewId eq '/crud/cliente.xhtml' ? 'page' : null}"/>
                 <p:menuitem value="#{msg['pais']}" outcome="/crud/pais" icon="pi pi-globe"
                             styleClass="#{view.viewId eq '/crud/pais.xhtml' ? 'menu-atual' : ''}"
                             pt:aria-current="#{view.viewId eq '/crud/pais.xhtml' ? 'page' : null}"/>

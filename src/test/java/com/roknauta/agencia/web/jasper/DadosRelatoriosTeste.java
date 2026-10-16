@@ -37,6 +37,7 @@ import com.roknauta.agencia.dto.AeroportoDTO;
 import com.roknauta.agencia.dto.CompanhiaAereaDTO;
 import com.roknauta.agencia.dto.HotelDTO;
 import com.roknauta.agencia.dto.CidadeDTO;
+import com.roknauta.agencia.dto.ClienteDTO;
 import com.roknauta.agencia.dto.PaisDTO;
 import com.roknauta.agencia.dto.documento.AluguelVeiculoDTO;
 import com.roknauta.agencia.dto.documento.BagagemTrajetoAereoDTO;
@@ -76,7 +77,13 @@ public final class DadosRelatoriosTeste {
 
     public static void preencherDocumento(com.roknauta.agencia.dto.documento.DocumentoViagemDTO documento) {
         documento.setNumero("DOC-TESTE-2027-001");
-        documento.setCliente("Família Exemplo");
+        ClienteDTO cliente = new ClienteDTO();
+        cliente.setNome("Joana Exemplo");
+        cliente.setCpf("000.000.000-00");
+        cliente.setEmail("joana.exemplo@example.test");
+        cliente.setTelefone("(31) 90000-0000 (fictício)");
+        cliente.setEndereco("Rua Exemplo, 100, Belo Horizonte/MG (fictício)");
+        documento.setCliente(cliente);
         documento.setConsultor("Ana Consultora");
         documento.setDataDocumento(LocalDate.of(2026, 10, 9));
         documento.setOrigem(cidade("Belo Horizonte", "MG"));

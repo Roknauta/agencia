@@ -24,4 +24,9 @@ public class ContratoDTO extends DocumentoViagemDTO {
     private Instant dataPagamentoConfirmado;
     private Instant dataAssinatura;
     private String regras;
+
+    public String autoCompleteLabel() {
+        String nomeCliente = getCliente() == null ? "Cliente não informado" : getCliente().getNome();
+        return getNumero() + " - " + nomeCliente;
+    }
 }

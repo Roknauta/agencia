@@ -67,9 +67,9 @@ public class ContratoService implements CrudService<ContratoDTO> {
     @Transactional(readOnly = true)
     public List<ContratoDTO> buscar(ContratoDTO filtro) {
         String numero = StringUtils.defaultString(StringUtils.trimToNull(filtro.getNumero()));
-        String cliente = StringUtils.defaultString(StringUtils.trimToNull(filtro.getCliente()));
+        Long clienteId = filtro.getCliente() == null ? null : filtro.getCliente().getId();
         Long orcamentoId = filtro.getOrcamento() == null ? null : filtro.getOrcamento().getId();
-        return repository.buscar(numero, cliente, orcamentoId).stream().map(mapper::toDTO).toList();
+        return repository.buscar(numero, clienteId, orcamentoId).stream().map(mapper::toDTO).toList();
     }
 
     @Transactional(readOnly = true)
@@ -117,6 +117,9 @@ public class ContratoService implements CrudService<ContratoDTO> {
         entidadeOrcamentoObrigatorio(dto);
         Orcamento orcamento = orcamentoRepository.findById(dto.getOrcamento().getId())
             .orElseThrow(() -> new IllegalArgumentException("Orçamento não encontrado."));
+        if (orcamento.getCliente() == null) {
+            throw new IllegalStateException("O orçamento selecionado não tem um cliente cadastrado.");
+        }
         dto.setMoeda(orcamento.getMoeda());
         if (orcamento.getStatus() != StatusOrcamento.CLIENTE_INTERESSADO) {
             throw new IllegalStateException("O contrato exige um orçamento com interesse do cliente registrado.");
@@ -128,6 +131,7 @@ public class ContratoService implements CrudService<ContratoDTO> {
         dto.setNumero(DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS").format(LocalDateTime.now()) + "-"
             + UUID.randomUUID().toString().substring(0, 8));
         Contrato contrato = mapper.toEntity(dto);
+        contrato.setCliente(orcamento.getCliente());
         contrato.setOrcamento(orcamento);
         contrato.setStatus(StatusContrato.AGUARDANDO_ACEITE);
         resolverTaxas(dto, contrato);

@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.roknauta.agencia.domain.Cliente;
 import com.roknauta.agencia.domain.Cidade;
 import com.roknauta.agencia.domain.EntidadeBase;
 import jakarta.persistence.*;
@@ -20,8 +21,9 @@ public abstract class DocumentoViagem extends EntidadeBase {
 
     @Column(nullable = false, unique = true, length = 50)
     private String numero;
-    @Column(length = 200)
-    private String cliente;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "cliente_id")
+    private Cliente cliente;
     @Column(length = 200)
     private String consultor;
     @Column

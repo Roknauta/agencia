@@ -22,6 +22,7 @@ import com.roknauta.agencia.dto.AgenciaDTO;
 import com.roknauta.agencia.dto.CidadeDTO;
 import com.roknauta.agencia.dto.documento.EmissaoDTO;
 import com.roknauta.agencia.dto.documento.OrcamentoDTO;
+import com.roknauta.agencia.domain.documento.FormaPagamento;
 import com.roknauta.agencia.web.jasper.documento.contrato.ContratoRelatorioDTO;
 import com.roknauta.agencia.web.jasper.documento.emissao.EmissaoRelatorioDTO;
 import com.roknauta.agencia.web.jasper.documento.orcamento.OrcamentoRelatorioDTO;
@@ -90,6 +91,18 @@ class ReportPdfSamplesTest {
         agencia.setCadastur("00.000000.00.0000 (fictício)");
         agencia.setHorario("Segunda a sexta, 9h às 18h (demonstrativo)");
         agencia.setUrgencia("Plantão 24h (31) 99999-8888 (fictício)");
+        agencia.setFormasPagamentoAceitas(
+            List.of(FormaPagamento.PIX, FormaPagamento.CARTAO_CREDITO, FormaPagamento.TRANSFERENCIA));
+        agencia.setBanco("Banco de Exemplo (fictício)");
+        agencia.setCodigoBanco("000");
+        agencia.setAgenciaBancaria("0001");
+        agencia.setContaBancaria("12345-6");
+        agencia.setTipoConta("Conta corrente (fictícia)");
+        agencia.setTitularConta("JBD Viagens Ltda. (fictício)");
+        agencia.setDocumentoTitularConta("00.000.000/0001-00 (fictício)");
+        agencia.setChavePix("00.000.000/0001-00 (fictícia)");
+        agencia.setAvisoPagamento(
+            "A agência nunca solicita pagamento para CPF ou CNPJ diferente dos dados oficiais acima (texto demonstrativo).");
         CidadeDTO cidadeAgencia = new CidadeDTO();
         cidadeAgencia.setFusoHorario("America/Sao_Paulo");
         agencia.setCidade(cidadeAgencia);
@@ -138,6 +151,8 @@ class ReportPdfSamplesTest {
         assertTrue(textoContratoNormalizado.contains("Valor total dos serviços".replaceAll("\\s+", "")),
             textoContratoNormalizado);
         assertTrue(textoContratoNormalizado.contains("R$7.808,50"), textoContratoNormalizado);
+        assertTrue(textoContratoNormalizado.contains("BancodeExemplo(fictício)"), textoContratoNormalizado);
+        assertTrue(textoContratoNormalizado.contains("Transferênciabancária"), textoContratoNormalizado);
         assertTrue(textoContratoNormalizado.contains("setemiloitocentoseoitoreaisecinquentacentavos"),
             textoContratoNormalizado);
         assertTrue(textoContratoNormalizado.contains("6parcelassemjuros"), textoContratoNormalizado);

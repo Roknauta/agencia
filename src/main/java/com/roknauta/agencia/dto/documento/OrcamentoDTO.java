@@ -26,6 +26,6 @@ public class OrcamentoDTO extends DocumentoViagemDTO {
     private BigDecimal desconto;
 
     public String autoCompleteLabel() {
-        return getNumero().concat(" - ").concat(getCliente());
+        return getNumero() + " - " + (getCliente() == null ? "" : getCliente().autoCompleteLabel());
     }
 }

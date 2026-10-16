@@ -6,7 +6,13 @@
     <ui:param name="crudController" value="#{orcamentoController}"/>
     <ui:param name="formId" value="orcamento"/>
     <ui:define name="searchField">
-        <m:inputText id="cliente" label="#{msg['cliente']}" value="#{orcamentoController.searchForm.cliente}" maxlength="200"/>
+        <m:autoComplete id="clientePesquisa" label="#{msg['cliente']}"
+                        value="#{orcamentoController.searchForm.cliente}"
+                        completeMethod="#{clienteController.completeCliente}"
+                        var="cliente" itemLabel="#{cliente.autoCompleteLabel()}" itemValue="#{cliente}"
+                        converter="#{clienteConverter}" required="false" minQueryLength="0"/>
+        <m:inputText id="numeroPesquisa" label="#{msg['campo.numero']}"
+                     value="#{orcamentoController.searchForm.numero}" maxlength="50"/>
         <m:autoComplete id="origem" label="#{msg['campo.origem']}"
                         value="#{orcamentoController.searchForm.origem}"
                         completeMethod="#{cidadeController.completeCidade}"
@@ -44,8 +50,8 @@
                                 rendered="#{item.status.name() eq 'ENVIADO'}"/>
                 </p:menuButton>
             </p:column>
-            <p:column headerText="#{msg['cliente']}" sortBy="#{item.cliente}">
-                <h:outputText value="#{item.cliente}"/>
+            <p:column headerText="#{msg['cliente']}" sortBy="#{item.cliente.nome}">
+                <h:outputText value="#{item.cliente.nome}"/>
             </p:column>
             <p:column headerText="#{msg['campo.status']}" sortBy="#{item.status}">
                 <h:outputText value="#{item.status.descricao}"/>
@@ -66,7 +72,11 @@
     </ui:define>
     <ui:define name="editField">
         <p:panelGrid columns="2" layout="grid" styleClass="form-grid">
-            <m:inputText id="cliente" label="#{msg['cliente']}" value="#{orcamentoController.editForm.cliente}" required="true" maxlength="200"/>
+            <m:autoComplete id="cliente" label="#{msg['cliente']}"
+                            value="#{orcamentoController.editForm.cliente}"
+                            completeMethod="#{clienteController.completeCliente}"
+                            var="cliente" itemLabel="#{cliente.autoCompleteLabel()}" itemValue="#{cliente}"
+                            converter="#{clienteConverter}" required="true" minQueryLength="0"/>
             <m:autoComplete id="origem" label="#{msg['campo.origem']}"
                             value="#{orcamentoController.editForm.origem}"
                             completeMethod="#{cidadeController.completeCidade}"

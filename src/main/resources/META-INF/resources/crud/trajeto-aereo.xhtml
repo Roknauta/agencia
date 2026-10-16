@@ -8,7 +8,7 @@
         <m:autoComplete id="orcamentoPesquisa" label="#{msg['orcamento']}"
                         value="#{trajetoAereoController.orcamento}"
                         completeMethod="#{trajetoAereoController.completeOrcamento}"
-                        var="orcamento" itemLabel="#{orcamento.numero} #{orcamento.cliente}" itemValue="#{orcamento}"
+                        var="orcamento" itemLabel="#{orcamento.autoCompleteLabel()}" itemValue="#{orcamento}"
                         converter="#{orcamentoConverter}" required="true" minQueryLength="0">
             <p:ajax event="itemSelect" listener="#{trajetoAereoController.orcamentoSelect}" process="@this" update=":crudContent"/>
         </m:autoComplete>

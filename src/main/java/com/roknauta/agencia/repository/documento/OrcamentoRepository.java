@@ -10,13 +10,26 @@ import java.time.LocalDate;
 
 public interface OrcamentoRepository extends JpaRepository<Orcamento, Long> {
 
-    @Query("select e from Orcamento e where (:cliente = '' or lower(e.cliente) like lower(concat('%', :cliente, '%')) "
-        + "or lower(e.numero) like lower(concat('%', :cliente, '%'))) "
-        + "and (:origemId is null or e.origem.id = :origemId) "
-        + "and (:destino = '' or lower(e.destino) like lower(concat('%', :destino, '%'))) "
-        + "and (:inicio is null or e.inicio = :inicio) and (:fim is null or e.fim = :fim)")
-    List<Orcamento> buscar(@Param("cliente") String cliente, @Param("origemId") Long origemId,
-        @Param("destino") String destino, @Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);
+    @Query("""
+        select e from Orcamento e left join e.cliente cliente
+        where (:clienteId is null or cliente.id = :clienteId)
+          and (:numero = '' or lower(e.numero) like lower(concat('%', :numero, '%')))
+          and (:origemId is null or e.origem.id = :origemId)
+          and (:destino = '' or lower(e.destino) like lower(concat('%', :destino, '%')))
+          and (:inicio is null or e.inicio = :inicio) and (:fim is null or e.fim = :fim)
+        """)
+    List<Orcamento> buscar(@Param("clienteId") Long clienteId, @Param("numero") String numero,
+        @Param("origemId") Long origemId, @Param("destino") String destino, @Param("inicio") LocalDate inicio,
+        @Param("fim") LocalDate fim);
+
+    @Query("""
+        select e from Orcamento e left join e.cliente cliente
+        where (:texto = '' or lower(e.numero) like lower(concat('%', :texto, '%'))
+          or lower(cliente.nome) like lower(concat('%', :texto, '%'))
+          or lower(cliente.cpf) like lower(concat('%', :texto, '%')))
+        order by e.numero
+        """)
+    List<Orcamento> findByTexto(@Param("texto") String texto);
 
     @Query("select distinct o from Orcamento o join o.segurosViagem s where s.id = :seguroId")
     java.util.Optional<Orcamento> findBySeguroViagemId(@Param("seguroId") Long seguroId);

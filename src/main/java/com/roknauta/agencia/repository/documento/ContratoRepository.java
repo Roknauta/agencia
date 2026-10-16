@@ -12,11 +12,23 @@ public interface ContratoRepository extends JpaRepository<Contrato, Long> {
 
     boolean existsByOrcamentoId(Long orcamentoId);
 
-    @Query("select e from Contrato e where (:numero = '' or lower(e.numero) like lower(concat('%', :numero, '%'))) and (:cliente = '' or lower(e.cliente) like lower(concat('%', :cliente, '%'))) and (:orcamentoId is null or e.orcamento.id = :orcamentoId)")
-    List<Contrato> buscar(@Param("numero") String numero, @Param("cliente") String cliente,
+    @Query("""
+        select e from Contrato e left join e.cliente cliente
+        where (:numero = '' or lower(e.numero) like lower(concat('%', :numero, '%')))
+          and (:clienteId is null or cliente.id = :clienteId)
+          and (:orcamentoId is null or e.orcamento.id = :orcamentoId)
+        """)
+    List<Contrato> buscar(@Param("numero") String numero, @Param("clienteId") Long clienteId,
         @Param("orcamentoId") Long orcamentoId);
 
-    @Query("select c from Contrato c where c.status = :status and (:texto = '' or lower(c.numero) like lower(concat('%', :texto, '%')) or lower(c.cliente) like lower(concat('%', :texto, '%'))) and not exists (select e.id from Emissao e where e.contrato.id = c.id)")
+    @Query("""
+        select c from Contrato c left join c.cliente cliente
+        where c.status = :status
+          and (:texto = '' or lower(c.numero) like lower(concat('%', :texto, '%'))
+            or lower(cliente.nome) like lower(concat('%', :texto, '%'))
+            or lower(cliente.cpf) like lower(concat('%', :texto, '%')))
+          and not exists (select e.id from Emissao e where e.contrato.id = c.id)
+        """)
     List<Contrato> buscarDisponiveisParaEmissao(@Param("texto") String texto, @Param("status") StatusContrato status);
 
     @Query("select contrato from Contrato contrato where (:numero is null or lower(contrato.numero) like lower(concat('%', :numero, '%')))")

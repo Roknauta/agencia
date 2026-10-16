@@ -20,6 +20,10 @@ public class DocumentoViagemRelatorioDTO {
 
     private String numero;
     private String cliente;
+    private String cpfCliente;
+    private String emailCliente;
+    private String telefoneCliente;
+    private String enderecoCliente;
     private String consultor;
     private LocalDate dataDocumento;
     private String origem;
@@ -42,7 +46,13 @@ public class DocumentoViagemRelatorioDTO {
             return;
         }
         numero = documento.getNumero();
-        cliente = documento.getCliente();
+        if (documento.getCliente() != null) {
+            cliente = documento.getCliente().getNome();
+            cpfCliente = documento.getCliente().getCpf();
+            emailCliente = documento.getCliente().getEmail();
+            telefoneCliente = documento.getCliente().getTelefone();
+            enderecoCliente = documento.getCliente().getEndereco();
+        }
         consultor = documento.getConsultor();
         dataDocumento = documento.getDataDocumento();
         origem = new CidadeRelatorioDTO(documento.getOrigem()).getNome();

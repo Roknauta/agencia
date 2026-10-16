@@ -23,7 +23,7 @@ class OrcamentoRelatorioDTOTest {
         OrcamentoRelatorioDTO relatorio = new OrcamentoRelatorioDTO(orcamento);
 
         assertEquals("DOC-TESTE-2027-001", relatorio.getNumero());
-        assertEquals("Família Exemplo", relatorio.getCliente());
+        assertEquals("Joana Exemplo", relatorio.getCliente());
         assertEquals("Ana Consultora", relatorio.getConsultor());
         assertEquals("Belo Horizonte, MG, Brasil", relatorio.getOrigem());
         assertEquals("Lisboa, Portugal", relatorio.getDestino());
