@@ -28,8 +28,12 @@ public abstract class ServicoControllerBase<T extends ServicoDTO, S extends Crud
     protected Long idOrcamento;
 
     @Getter
-    @Setter
     protected OrcamentoDTO orcamento;
+
+    public void setOrcamento(OrcamentoDTO orcamento) {
+        this.orcamento = orcamento;
+        this.idOrcamento = orcamento == null ? null : orcamento.getId();
+    }
 
     protected ServicoControllerBase(S service, OrcamentoService orcamentoService) {
         super(service);
@@ -86,6 +90,11 @@ public abstract class ServicoControllerBase<T extends ServicoDTO, S extends Crud
             excluirDoOrcamento(idOrcamento, id);
             atualizarResultados();
         }
+    }
+
+    @Override
+    public void pesquisar() {
+        atualizarResultados();
     }
 
     @Override

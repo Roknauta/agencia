@@ -33,5 +33,7 @@ public abstract class Servico extends EntidadeBase {
     @Column(columnDefinition = "clob")
     private String regrasCancelamento;
     @Column(columnDefinition = "clob")
+    private String reembolso;
+    @Column(columnDefinition = "clob")
     private String observacoes;
 }
