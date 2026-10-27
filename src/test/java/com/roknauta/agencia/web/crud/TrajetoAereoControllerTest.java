@@ -21,8 +21,8 @@ import static org.mockito.Mockito.when;
 class TrajetoAereoControllerTest {
 
     private final TrajetoAereoService service = mock(TrajetoAereoService.class);
-    private final TrajetoAereoController controller = new TrajetoAereoController(service,
-        mock(OrcamentoService.class), mock(VooService.class));
+    private final TrajetoAereoController controller =
+        new TrajetoAereoController(service, mock(OrcamentoService.class), mock(VooService.class));
 
     @Test
     void pesquisarConsultaSomenteTrajetosDoOrcamentoSelecionado() {

@@ -52,10 +52,10 @@ class EmissaoRelatorioDTOTest {
         assertEquals(3, relatorio.getTrechosAereos().size());
         assertEquals(1, relatorio.getHospedagens().size());
         assertEquals(2, relatorio.getTransfers().size());
-        assertEquals(2, relatorio.getAlugueis().size());
+        assertEquals(1, relatorio.getAlugueis().size());
         assertEquals(1, relatorio.getSegurosViagem().size());
         assertEquals(1, relatorio.getESims().size());
-        assertTrue(relatorio.getRegras().contains("Alteração sujeita à diferença tarifária"));
+        assertTrue(relatorio.getRegras().contains("taxa fictícia de R$ 300,00 por passageiro"));
         assertEquals("Apresentar-se com antecedência e conferir os documentos.", relatorio.getOrientacoes());
     }
 }

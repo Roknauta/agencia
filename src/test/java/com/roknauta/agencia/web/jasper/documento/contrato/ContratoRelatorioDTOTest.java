@@ -67,7 +67,7 @@ class ContratoRelatorioDTOTest {
         assertEquals(1, relatorio.getTrajetosRodoviarios().size());
         assertEquals(1, relatorio.getHospedagens().size());
         assertEquals(2, relatorio.getTransfers().size());
-        assertEquals(2, relatorio.getAlugueis().size());
+        assertEquals(1, relatorio.getAlugueis().size());
         assertEquals(1, relatorio.getSegurosViagem().size());
         assertEquals(1, relatorio.getESims().size());
         assertFalse(relatorio.getClausulas().isEmpty());

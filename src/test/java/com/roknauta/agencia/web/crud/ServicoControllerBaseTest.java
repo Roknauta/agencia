@@ -19,6 +19,7 @@ class ServicoControllerBaseTest {
 
     private final HospedagemService service = mock(HospedagemService.class);
     private final HospedagemController controller = new HospedagemController(service, mock(OrcamentoService.class)) {
+
         @Override
         public String pageTitle() {
             return "Hospedagem";

@@ -118,8 +118,7 @@ public abstract class ServicoRelatorioDTO {
     public List<AtributoRelatorioDTO> getCondicoesRelatorio() {
         return AtributoRelatorioDTO.lista(AtributoRelatorioDTO.campo("Alterações", regrasAlteracao),
             AtributoRelatorioDTO.campo("Cancelamento", regrasCancelamento),
-            AtributoRelatorioDTO.campo("Reembolso", reembolso),
-            AtributoRelatorioDTO.campo("Observações", observacoes));
+            AtributoRelatorioDTO.campo("Reembolso", reembolso), AtributoRelatorioDTO.campo("Observações", observacoes));
     }
 
     private static String dinheiro(BigDecimal valor, String simbolo, java.text.NumberFormat formato) {
