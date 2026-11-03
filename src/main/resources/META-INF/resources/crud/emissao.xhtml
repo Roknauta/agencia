@@ -91,7 +91,7 @@
                 <t:column headerText="#{msg['viajante.nome']}" value="#{bilhete.viajante.nome}"/>
                 <t:column headerText="#{msg['numero.voo']}" value="#{bilhete.trechoAereo.voo.numero}"/>
                 <t:column headerText="#{msg['campo.partida']}" value="#{bilhete.trechoAereo.dataPartida}"
-                          converter="localDateTimeGridConverter"/>
+                          converter="localDateConverter"/>
                 <t:column headerText="#{msg['numero.bilhete']}" value="#{bilhete.numeroBilhete}"/>
                 <t:column headerText="#{msg['assento']}" value="#{bilhete.assento}"/>
             </p:dataTable>

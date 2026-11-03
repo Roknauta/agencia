@@ -17,7 +17,8 @@
         <m:crudDataTable>
             <t:column headerText="#{msg['sentido']}" value="#{item.sentido}"/>
             <t:column headerText="#{msg['voos']}" value="#{item.trechos.size()}"/>
-            <t:column headerText="#{msg['valor.total']}" value="#{item.moeda.simbolo} #{item.valorTotal}"/>
+            <t:column headerText="#{msg['valor.total']}" value="#{item.valorTotal}"
+                      converter="bigDecimalGridConverter" prefix="#{item.moeda.simbolo} "/>
         </m:crudDataTable>
     </ui:define>
     <ui:define name="editField">

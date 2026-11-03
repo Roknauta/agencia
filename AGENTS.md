@@ -58,3 +58,8 @@ O nome do arquivo XHTML deve derivar do nome da entidade em CamelCase, em minús
 - Todo componente de entrada usado em formulário deve ter um composite com essa composição. Ao criar um CRUD, verificar se o composite do componente necessário existe; se não existir, criar um usando o nome do componente PrimeFaces principal (por exemplo, `inputText` para `p:inputText`) e expondo atributos e comportamentos necessários.
 - Quando um autocomplete representar outra entidade, seu `completeMethod` deve chamar o controller dessa entidade no método `complete<Entidade>` (por exemplo, `paisController.completePais`). Se esse método não existir, criar no service da entidade referida um método que receba `String`, comece com `find` e delegue a busca ao repository; a consulta deve retornar todos os registros quando o texto vier vazio ou não informado.
 - Se um campo for uma lista, o autocomplete deve receber `multiple="true"`.
+
+## Exibição de datas e valores em grids
+
+- Em todos os grids, formatar datas no padrão brasileiro `dd/MM/yyyy` usando `localDateConverter`; para data e hora, usar `localDateTimeGridConverter` com `dd/MM/yyyy HH:mm`; para campos `Instant`, usar `instantGridConverter` com horário de Brasília.
+- Em todos os grids que exibem valores monetários, usar `bigDecimalGridConverter` para apresentar os números no padrão brasileiro (`1.234,56`) e informar a moeda separadamente como prefixo ou coluna. Não concatenar o símbolo à expressão numérica convertida.

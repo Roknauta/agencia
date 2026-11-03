@@ -94,6 +94,12 @@ public class TrajetoAereoController extends ServicoControllerBase<TrajetoAereoDT
         this.companhiaAerea = event.getObject();
     }
 
+    public void dataPartidaSelecionada() {
+        if (trechoForm != null && trechoForm.getDataPartida() != null) {
+            trechoForm.setDataChegada(trechoForm.getDataPartida());
+        }
+    }
+
     public void confirmarTrecho() {
         if (trechoForm != null) {
             int index = editForm.getTrechos().indexOf(trechoForm);

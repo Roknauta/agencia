@@ -15,7 +15,10 @@
                                 completeMethod="#{trajetoAereoController.completeVoo}" var="voo"
                                 itemLabel="#{voo.autoCompleteLabel()}" itemValue="#{voo}"
                                 converter="#{vooConverter}" required="true"/>
-                <m:datePicker id="dataPartida" label="#{msg['campo.partida']}" value="#{trajetoAereoController.trechoForm.dataPartida}" required="true"/>
+                <m:datePicker id="dataPartida" label="#{msg['campo.partida']}" value="#{trajetoAereoController.trechoForm.dataPartida}" required="true">
+                    <p:ajax event="dateSelect" listener="#{trajetoAereoController.dataPartidaSelecionada}"
+                            process="@this" update="@form"/>
+                </m:datePicker>
                 <m:datePicker id="dataChegada" label="#{msg['campo.chegada']}" value="#{trajetoAereoController.trechoForm.dataChegada}" required="true"/>
                 <m:inputText id="tarifa" label="#{msg['tarifa.aerea']}" value="#{trajetoAereoController.trechoForm.tarifaAerea}"
                              maxlength="200" required="true"/>

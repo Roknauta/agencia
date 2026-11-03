@@ -36,7 +36,7 @@
             <t:column headerText="#{msg['campo.chegada']}" value="#{item.chegada}"
                       sortBy="#{item.chegada}"/>
             <t:column headerText="#{msg['data.referencia']}" value="#{item.dataReferencia}"
-                      sortBy="#{item.dataReferencia}" />
+                      sortBy="#{item.dataReferencia}" converter="localDateConverter"/>
         </m:crudDataTable>
     </ui:define>
     <ui:define name="editField">

@@ -22,7 +22,8 @@
             <t:column headerText="#{msg['campo.check.out']}" value="#{item.checkOut}"
                       converter="localDateTimeGridConverter"/>
             <t:column headerText="#{msg['localizador']}" value="#{item.localizador}"/>
-            <t:column headerText="#{msg['valor.total']}" value="#{item.moeda.simbolo} #{item.valorTotal}"/>
+            <t:column headerText="#{msg['valor.total']}" value="#{item.valorTotal}"
+                      converter="bigDecimalGridConverter" prefix="#{item.moeda.simbolo} "/>
         </m:crudDataTable>
     </ui:define>
     <ui:define name="editField">
@@ -31,7 +32,10 @@
                             value="#{hospedagemController.orcamento}"
                             completeMethod="#{hospedagemController.completeOrcamento}"
                             var="orcamento" itemLabel="#{orcamento.autoCompleteLabel()}" itemValue="#{orcamento}"
-                            converter="#{orcamentoConverter}" required="true" minQueryLength="0"/>
+                            converter="#{orcamentoConverter}" required="true" minQueryLength="0">
+                <p:ajax event="itemSelect" listener="#{hospedagemController.orcamentoSelect}"
+                        process="@this" update="@form"/>
+            </m:autoComplete>
             <m:autoComplete id="hotel" label="#{msg['hotel']}"
                             value="#{hospedagemController.editForm.hotelSelecionado}"
                             completeMethod="#{hotelController.completeHotel}"

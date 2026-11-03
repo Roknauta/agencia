@@ -30,9 +30,9 @@
             <t:column headerText="#{msg['cliente']}" value="#{item.cliente.nome}"/>
             <t:column headerText="#{msg['campo.status']}" value="#{item.status.descricao}"/>
             <t:column headerText="#{msg['data.consulta.precos']}" value="#{item.dataConsultaPrecos}"
-                      />
+                      converter="instantGridConverter"/>
             <t:column headerText="#{msg['pre.reserva.valida.ate']}" value="#{item.preReservaValidaAte}"
-                      />
+                      converter="instantGridConverter"/>
         </p:dataTable>
     </ui:define>
     <ui:define name="editField">

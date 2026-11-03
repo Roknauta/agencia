@@ -63,10 +63,10 @@
                 <h:outputText value="#{item.destino}"/>
             </p:column>
             <p:column headerText="#{msg['inicio']}" sortBy="#{item.inicio}">
-                <h:outputText value="#{item.inicio}"/>
+                <h:outputText value="#{item.inicio}" converter="localDateConverter"/>
             </p:column>
             <p:column headerText="#{msg['fim']}" sortBy="#{item.fim}">
-                <h:outputText value="#{item.fim}"/>
+                <h:outputText value="#{item.fim}" converter="localDateConverter"/>
             </p:column>
         </p:dataTable>
     </ui:define>
