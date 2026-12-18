@@ -37,6 +37,12 @@ public interface OrcamentoRepository extends JpaRepository<Orcamento, Long> {
     @Query("select distinct o from Orcamento o join o.eSims e where e.id = :eSimId")
     java.util.Optional<Orcamento> findByESimId(@Param("eSimId") Long eSimId);
 
+    @Query("select distinct o from Orcamento o join o.transfers t where t.id = :transferId")
+    java.util.Optional<Orcamento> findByTransferId(@Param("transferId") Long transferId);
+
+    @Query("select distinct o from Orcamento o join o.hospedagens h where h.id = :hospedagemId")
+    java.util.Optional<Orcamento> findByHospedagemId(@Param("hospedagemId") Long hospedagemId);
+
     @Query("select distinct o from Orcamento o join o.trajetosAereos t where t.id = :trajetoAereoId")
     java.util.Optional<Orcamento> findByTrajetoAereoId(@Param("trajetoAereoId") Long trajetoAereoId);
 

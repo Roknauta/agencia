@@ -4,9 +4,6 @@ import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.AssociationOverride;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import lombok.Getter;
@@ -16,8 +13,6 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@AssociationOverride(name = "taxas", joinTable = @JoinTable(name = "transfer_taxas",
-    joinColumns = @JoinColumn(name = "servico_id"), inverseJoinColumns = @JoinColumn(name = "taxa_id")))
 public class Transfer extends Servico {
 
     @Column(length = 200)

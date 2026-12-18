@@ -62,6 +62,11 @@ public class HospedagemController extends ServicoControllerBase<HospedagemDTO, H
     }
 
     @Override
+    protected Long localizarOrcamento(Long idServico) {
+        return service.findIdByHospedagem(idServico);
+    }
+
+    @Override
     protected List<HospedagemDTO> buscarServicosDoOrcamento(Long idOrcamento) {
         return service.findByOrcamento(idOrcamento);
     }

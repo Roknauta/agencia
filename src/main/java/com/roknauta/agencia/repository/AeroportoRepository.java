@@ -10,6 +10,8 @@ import org.springframework.data.repository.query.Param;
 
 public interface AeroportoRepository extends JpaRepository<Aeroporto, Long> {
 
+    boolean existsByCodigoIataIgnoreCase(String codigoIata);
+
     @Query("""
         select aeroporto
         from Aeroporto aeroporto

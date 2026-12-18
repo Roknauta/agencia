@@ -98,6 +98,12 @@ public class HospedagemService implements CrudService<HospedagemDTO> {
             .map(orcamento -> orcamento.getHospedagens().stream().map(mapper::toDTO).toList()).orElse(List.of());
     }
 
+    @Transactional(readOnly = true)
+    public Long findIdByHospedagem(Long idHospedagem) {
+        return orcamentoRepository.findByHospedagemId(idHospedagem).map(orcamento -> orcamento.getId())
+            .orElseThrow(() -> new IllegalArgumentException("Hospedagem não está vinculada a um orçamento."));
+    }
+
     @Transactional
     public HospedagemDTO salvarNoOrcamento(Long idOrcamento, HospedagemDTO dto) {
         var orcamento = orcamentoRepository.findById(idOrcamento)

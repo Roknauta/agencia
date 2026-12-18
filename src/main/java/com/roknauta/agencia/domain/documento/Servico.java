@@ -8,13 +8,18 @@ import com.roknauta.agencia.domain.EntidadeBase;
 import jakarta.persistence.Column;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.CascadeType;
 import lombok.Getter;
 import lombok.Setter;
 
-@MappedSuperclass
+@Entity
+@Inheritance(strategy = InheritanceType.JOINED)
 @Getter
 @Setter
 public abstract class Servico extends EntidadeBase {
@@ -27,6 +32,8 @@ public abstract class Servico extends EntidadeBase {
     @Enumerated(EnumType.STRING)
     private Moeda moeda = Moeda.BRL;
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinTable(name = "servico_taxas", joinColumns = @JoinColumn(name = "servico_id"),
+        inverseJoinColumns = @JoinColumn(name = "taxa_id"))
     private List<Taxa> taxas = new ArrayList<>();
     @Column(columnDefinition = "clob")
     private String regrasAlteracao;

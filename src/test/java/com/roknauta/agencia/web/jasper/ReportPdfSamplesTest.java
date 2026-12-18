@@ -1,5 +1,6 @@
 package com.roknauta.agencia.web.jasper;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.awt.Image;
@@ -7,7 +8,6 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -56,19 +56,14 @@ class ReportPdfSamplesTest {
         ContratoDTO contratoEmissao = new ContratoDTO();
         contratoEmissao.setNumero("CTR-2026-001");
         emissao.setContrato(contratoEmissao);
-        BilheteAereoDTO bilheteIda = new BilheteAereoDTO();
-        bilheteIda.setViajante(emissao.getViajantes().getFirst());
-        bilheteIda.setTrechoAereo(DadosRelatoriosTeste.trecho("JJ1234", "CNF", "GRU", LocalTime.of(8, 0),
-            LocalTime.of(9, 15), LocalDate.of(2027, 2, 10)));
-        bilheteIda.setNumeroBilhete("9571234567890");
-        bilheteIda.setAssento("12A");
-        BilheteAereoDTO bilheteVolta = new BilheteAereoDTO();
-        bilheteVolta.setViajante(emissao.getViajantes().get(1));
-        bilheteVolta.setTrechoAereo(DadosRelatoriosTeste.trecho("TP1020", "LIS", "CNF", LocalTime.of(10, 0),
-            LocalTime.of(18, 20), LocalDate.of(2027, 2, 18)));
-        bilheteVolta.setNumeroBilhete("0479876543210");
-        bilheteVolta.setAssento("14C");
-        emissao.setBilhetesAereos(java.util.List.of(bilheteIda, bilheteVolta));
+        emissao.setBilhetesAereos(orcamento.getTrajetosAereos().getFirst().getTrechos().stream()
+            .flatMap(trecho -> emissao.getViajantes().stream().map(viajante -> {
+                BilheteAereoDTO bilhete = new BilheteAereoDTO();
+                bilhete.setViajante(viajante);
+                bilhete.setTrechoAereo(trecho);
+                return bilhete;
+            })).toList());
+        assertEquals(8, emissao.getBilhetesAereos().size());
         byte[] pdfEmissao = JasperUtils.gerarPdf("emissao.jrxml", new EmissaoRelatorioDTO(emissao), parametros);
         gravar(diretorio.resolve("emissao-teste.pdf"), pdfEmissao);
 
@@ -140,6 +135,7 @@ class ReportPdfSamplesTest {
         assertTrue(textoContratoNormalizado.contains("Passagensaéreas"), textoContratoNormalizado);
         assertTrue(textoContratoNormalizado.contains("PR-PT-2027-0210-TESTE"), textoContratoNormalizado);
         assertTrue(textoEmissao.contains("CTR-2026-001"), textoEmissao);
+        assertTrue(textoEmissao.contains("Viajantes:2"), textoEmissao);
         assertTrue(textoEmissao.contains("TRAJETOAÉREO—IDA"), textoEmissao);
         assertTrue(textoEmissao.contains("TRAJETOAÉREO—VOLTA"), textoEmissao);
         assertTrue(textoEmissao.contains("JJ1234"), textoEmissao);
