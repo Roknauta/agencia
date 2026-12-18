@@ -97,6 +97,7 @@ public final class JasperUtils {
             throw new IllegalArgumentException("Os dados da emissão são obrigatórios.");
         }
         Map<String, Object> parametrosEmissao = parametros == null ? new HashMap<>() : new HashMap<>(parametros);
+        parametrosEmissao.putIfAbsent("RELATORIO_TRAJETOS_AEREOS", compilar("emissao-trajeto-aereo.jrxml"));
         parametrosEmissao.putIfAbsent("RELATORIO_HOSPEDAGENS", compilar("servicos/servico-hospedagens.jrxml"));
         if (!parametrosEmissao.containsKey("LOGO")) {
             try (InputStream recurso = abrirRecurso("logo-jbd.png")) {
