@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.1</version>
+        <version>4.2.1</version>
         <relativePath/>
     </parent>
     <groupId>com.roknauta</groupId>
@@ -15,9 +15,9 @@
     <description>Controle de agência de viagens</description>
     <properties>
         <java.version>25</java.version>
-        <joinfaces.version>6.1.0</joinfaces.version>
+        <joinfaces.version>6.2.0</joinfaces.version>
         <mapstruct.version>1.6.3</mapstruct.version>
-        <jasperreports.version>7.0.8</jasperreports.version>
+        <jasperreports.version>7.1.1</jasperreports.version>
     </properties>
     <dependencyManagement>
         <dependencies>
