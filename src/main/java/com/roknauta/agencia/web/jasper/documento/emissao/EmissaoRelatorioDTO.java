@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import com.roknauta.agencia.dto.documento.BilheteAereoDTO;
 import com.roknauta.agencia.dto.documento.EmissaoDTO;
@@ -49,11 +50,9 @@ public class EmissaoRelatorioDTO extends DocumentoViagemRelatorioDTO {
     }
 
     public String getOrientacoes() {
-        return getObservacoes();
-    }
-
-    public String getRegras() {
-        return getTrajetosAereos().stream().map(TrajetoAereoRelatorioDTO::getResumoCondicoes)
+        return Stream
+            .concat(Stream.of(getObservacoes()),
+                getTrajetosAereos().stream().map(TrajetoAereoRelatorioDTO::getObservacoes))
             .filter(texto -> texto != null && !texto.isBlank()).distinct().collect(Collectors.joining("\n"));
     }
 

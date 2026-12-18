@@ -23,7 +23,6 @@
 	<field name="emitidoEm" class="java.lang.String"/>
 	<field name="nomesViajantes" class="java.lang.String"/>
 	<field name="quantidadeViajantes" class="java.lang.Integer"/>
-	<field name="regras" class="java.lang.String"/>
 	<field name="orientacoes" class="java.lang.String"/>
 	<field name="passageiros" class="java.util.Collection"/>
 	<field name="trajetosAereos" class="java.util.List"/>
@@ -171,20 +170,17 @@
 			<expression><![CDATA["Pág. " + $V{PAGE_NUMBER}]]></expression>
 		</element>
 	</pageFooter>
-	<summary height="204" splitType="Stretch">
+	<summary height="158" splitType="Stretch">
 		<element kind="line" uuid="d743a3b5-6cda-4b77-b320-46f74af4ee23" x="0" y="9" width="523" height="1">
 			<pen lineWidth="1.0" lineColor="#C8A753"/>
 		</element>
 		<element kind="staticText" uuid="8f8dad55-7023-46ff-a815-083a462e78e1" x="0" y="20" width="523" height="23" forecolor="#063767" fontSize="13.0" bold="true" vTextAlign="Middle">
-			<text><![CDATA[Regras e orientações]]></text>
+			<text><![CDATA[Orientações para a viagem]]></text>
 		</element>
-		<element kind="textField" uuid="a6f2394f-3591-4515-97f3-4d99efd76a2a" positionType="Float" x="0" y="49" width="523" height="41" forecolor="#063767" fontSize="9.0" textAdjust="StretchHeight" bold="false" vTextAlign="Middle">
-			<expression><![CDATA[$F{regras} == null || $F{regras}.trim().isEmpty() ? "Não informado" : $F{regras}]]></expression>
-		</element>
-		<element kind="textField" uuid="dafb6cd6-b06c-407e-8220-fc0201272433" positionType="Float" x="0" y="95" width="523" height="66" forecolor="#063767" fontSize="9.0" textAdjust="StretchHeight" bold="false" vTextAlign="Middle">
+		<element kind="textField" uuid="dafb6cd6-b06c-407e-8220-fc0201272433" positionType="Float" x="0" y="49" width="523" height="66" forecolor="#063767" fontSize="9.0" textAdjust="StretchHeight" bold="false" vTextAlign="Middle">
 			<expression><![CDATA[$F{orientacoes} == null || $F{orientacoes}.trim().isEmpty() ? "Não informado" : $F{orientacoes}]]></expression>
 		</element>
-		<element kind="staticText" uuid="79a279b4-3472-4835-9cbd-c5709cc0bdfd" positionType="Float" x="0" y="171" width="523" height="24" forecolor="#063767" fontSize="12.0" bold="true" vTextAlign="Middle">
+		<element kind="staticText" uuid="79a279b4-3472-4835-9cbd-c5709cc0bdfd" positionType="Float" x="0" y="125" width="523" height="24" forecolor="#063767" fontSize="12.0" bold="true" vTextAlign="Middle">
 			<text><![CDATA[Desejamos uma excelente viagem.]]></text>
 		</element>
 	</summary>

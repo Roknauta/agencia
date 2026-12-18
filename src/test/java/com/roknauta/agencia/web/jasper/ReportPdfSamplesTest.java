@@ -229,6 +229,25 @@ class ReportPdfSamplesTest {
         assertTrue(textoEmissao.contains("CONTRATO-TESTE-2027-001"), textoEmissao);
         assertTrue(textoEmissao.contains("TESTE-JJ1234-1"), textoEmissao);
         assertTrue(textoEmissao.contains("12A") && textoEmissao.contains("12B"), textoEmissao);
+        assertTrue(textoEmissao.contains("HotelCentralLisboa"), textoEmissao);
+        assertTrue(textoEmissao.contains("HTL-789"), textoEmissao);
+        assertTrue(textoEmissao.contains("Quarto para um adulto e uma criança.".replaceAll("\\s+", "")), textoEmissao);
+        assertTrue(textoEmissao.contains("Orientaçõesparaaviagem"), textoEmissao);
+        assertFalse(textoEmissao.contains("Regraseorientações"), textoEmissao);
+        assertFalse(textoEmissao.contains("ALTERAÇÃO,CANCELAMENTOEOBSERVAÇÕES"), textoEmissao);
+        assertFalse(textoEmissao.contains("Alterações:") || textoEmissao.contains("Cancelamento:")
+            || textoEmissao.contains("Reembolso:"), textoEmissao);
+        assertFalse(textoEmissao.contains("R$225,00") || textoEmissao.contains("R$1.800,00")
+            || textoEmissao.contains("R$300,00"), textoEmissao);
+        assertTrue(textoOrcamentoNormalizado.contains("ALTERAÇÃO,CANCELAMENTOEOBSERVAÇÕES"), textoOrcamento);
+        assertTrue(textoOrcamentoNormalizado.contains("Reembolso:"), textoOrcamento);
+        assertTrue(textoContratoNormalizado.contains("Cancelamento:"), textoContratoNormalizado);
+        assertFalse(textoEmissao.contains("VALORESDOSERVIÇO"), textoEmissao);
+        assertFalse(textoEmissao.contains("ValorTotal:R$") || textoEmissao.contains("Desconto:R$"), textoEmissao);
+        String hospedagemOrcamento = textoOrcamentoNormalizado.split("HOSPEDAGEM", 2)[1];
+        assertTrue(
+            hospedagemOrcamento.contains("VALORESDOSERVIÇO") && hospedagemOrcamento.contains("ValorTotal:R$1.800"),
+            hospedagemOrcamento);
         assertTrue(textoEmissao.contains("AMOSTRADETESTE—DADOSFICTÍCIOS"), textoEmissao);
         assertTrue(textoOrcamentoNormalizado.contains("AMOSTRADETESTE—DADOSFICTÍCIOS"), textoOrcamento);
         assertEquals(new BigDecimal("7808.50"), relatorioOrcamento.getTotal());
