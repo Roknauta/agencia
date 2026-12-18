@@ -96,8 +96,9 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
 
     private List<BlocoTextoRelatorioDTO> montarConteudoContrato(ContratoDTO contrato) {
         List<BlocoTextoRelatorioDTO> blocos = new ArrayList<>();
-        adicionar(blocos, "AMOSTRA DE TESTE — DADOS E CONDIÇÕES FICTÍCIOS",
-            "Documento demonstrativo para revisão. Não é oferta, reserva, contrato para assinatura nem instrução de pagamento. Dados, empresas, fornecedores, documentos, localizadores, regras e valores foram inventados para teste.");
+        adicionar(blocos, "Dados do contratante",
+            juntar(linha("Nome", getCliente()), linha("CPF", getCpfCliente()), linha("Endereço", getEnderecoCliente()),
+                linha("E-mail", getEmailCliente()), linha("Telefone/WhatsApp", getTelefoneCliente())));
         adicionar(blocos, "Dados da agência",
             juntar(linha("Razão social", razaoSocialAgencia), linha("CNPJ", cnpjAgencia),
                 linha("Endereço", enderecoAgencia), linha("Representante", representanteAgencia),
@@ -179,10 +180,6 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
     private String reservasAereas() {
         StringJoiner texto = new StringJoiner("\n\n");
         for (TrajetoAereoRelatorioDTO trajeto : getTrajetosAereos()) {
-            if (trajeto.getBagagens() != null) {
-                trajeto.getBagagens().forEach(bagagem -> adicionarLinha(texto, "Bagagem",
-                    bagagem.getQuantidade() + " " + bagagem.getDescricaoRelatorio()));
-            }
             for (var voo : trajeto.getVoos()) {
                 StringJoiner trechoTexto = new StringJoiner("\n");
                 adicionarLinha(trechoTexto, "Sentido", trajeto.getSentido());
@@ -191,10 +188,18 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
                 adicionarLinha(trechoTexto, "Localizador", voo.getLocalizador());
                 adicionarLinha(trechoTexto, "Cabine", voo.getCabine());
                 adicionarLinha(trechoTexto, "Tarifa", voo.getTarifa());
-                adicionarLinha(trechoTexto, "Voo",
-                    formatarLista(" ", voo.getNumero(), formatarLista(" → ", voo.getOrigem(), voo.getDestino()),
-                        dataHora(voo.getSaida()), dataHora(voo.getChegada())));
+                adicionarLinha(trechoTexto, "Voo", voo.getNumero());
+                adicionarLinha(trechoTexto, "Aeroporto de Origem", voo.getOrigem());
+                adicionarLinha(trechoTexto, "Aeroporto de Destino", voo.getDestino());
+                adicionarLinha(trechoTexto, "Partida", voo.getSaida());
+                adicionarLinha(trechoTexto, "Chegada", voo.getChegada());
                 texto.add(trechoTexto.toString());
+            }
+            if (trajeto.getBagagens() != null && !trajeto.getBagagens().isEmpty()) {
+                StringJoiner bagagens = new StringJoiner("\n");
+                trajeto.getBagagens().forEach(bagagem -> adicionarLinha(bagagens, "Bagagem",
+                    bagagem.getQuantidade() + " " + bagagem.getDescricaoRelatorio()));
+                texto.add(bagagens.toString());
             }
             adicionarLinha(texto, "Valor total " + trajeto.getSentido(), trajeto.getValorTotal());
         }
@@ -312,10 +317,6 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
             }
         }
         return texto.toString();
-    }
-
-    private static String dataHora(java.time.LocalDateTime dataHora) {
-        return dataHora == null ? null : dataHora.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
     }
 
     private static String juntar(Object... valores) {

@@ -1,6 +1,7 @@
 package com.roknauta.agencia.web.jasper;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.awt.Image;
@@ -23,6 +24,7 @@ import com.roknauta.agencia.dto.CidadeDTO;
 import com.roknauta.agencia.dto.documento.EmissaoDTO;
 import com.roknauta.agencia.dto.documento.OrcamentoDTO;
 import com.roknauta.agencia.domain.documento.FormaPagamento;
+import com.roknauta.agencia.web.jasper.documento.comum.BlocoTextoRelatorioDTO;
 import com.roknauta.agencia.web.jasper.documento.contrato.ContratoRelatorioDTO;
 import com.roknauta.agencia.web.jasper.documento.emissao.EmissaoRelatorioDTO;
 import com.roknauta.agencia.web.jasper.documento.orcamento.OrcamentoRelatorioDTO;
@@ -103,7 +105,24 @@ class ReportPdfSamplesTest {
         CidadeDTO cidadeAgencia = new CidadeDTO();
         cidadeAgencia.setFusoHorario("America/Sao_Paulo");
         agencia.setCidade(cidadeAgencia);
-        byte[] pdfContrato = JasperUtils.gerarContratoPdf(new ContratoRelatorioDTO(contrato, agencia), Map.of());
+        ContratoRelatorioDTO relatorioContrato = new ContratoRelatorioDTO(contrato, agencia);
+        String textoContratoSemAviso = textoPdf(JasperUtils.gerarContratoPdf(relatorioContrato, Map.of()))
+            .replace("\u00a0", "").replaceAll("\\s+", "");
+        assertFalse(textoContratoSemAviso.contains("AMOSTRADETESTE"), textoContratoSemAviso);
+        assertFalse(textoContratoSemAviso.contains("Documentodemonstrativopararevisão"), textoContratoSemAviso);
+        assertTrue(textoContratoSemAviso.contains("DadosdocontratanteNome:JoanaExemploCPF:000.000.000-00"),
+            textoContratoSemAviso);
+        assertTrue(textoContratoSemAviso.contains("E-mail:joana.exemplo@example.test"), textoContratoSemAviso);
+        assertTrue(
+            textoContratoSemAviso.contains("Voo:JJ1234AeroportodeOrigem:AeroportoCNF(CNF)"
+                + "AeroportodeDestino:AeroportoGRU(GRU)Partida:10/02/202708:00Chegada:10/02/202709:15"),
+            textoContratoSemAviso);
+
+        relatorioContrato.getConteudoContrato().addFirst(new BlocoTextoRelatorioDTO(
+            "AMOSTRA DE TESTE — DADOS E CONDIÇÕES FICTÍCIOS",
+            "Documento demonstrativo para revisão. Não é oferta, reserva, contrato para assinatura nem instrução de pagamento. Dados, empresas, fornecedores, documentos, localizadores, regras e valores foram inventados para teste.",
+            false));
+        byte[] pdfContrato = JasperUtils.gerarContratoPdf(relatorioContrato, Map.of());
         gravar(diretorio.resolve("contrato-teste.pdf"), pdfContrato);
         gravar(Path.of("target", "contrato-teste-completo-2027.pdf"), pdfContrato);
 
