@@ -1,0 +1,41 @@
+<ui:composition xmlns:ui="jakarta.faces.facelets" xmlns:m="jakarta.faces.composite/resources/components"
+                xmlns:t="http://agencia.com/jsf" xmlns:p="http://primefaces.org/ui"
+                template="/layout/crud.xhtml">
+    <ui:param name="crudController" value="#{clienteController}"/>
+    <ui:param name="formId" value="cliente"/>
+    <ui:define name="searchField">
+        <m:inputText id="nomePesquisa" label="#{msg['cliente.nome']}"
+                     value="#{clienteController.searchForm.nome}" maxlength="200"/>
+        <m:inputText id="cpfPesquisa" label="#{msg['cliente.cpf']}"
+                     value="#{clienteController.searchForm.cpf}" maxlength="14"/>
+        <m:inputText id="emailPesquisa" label="#{msg['cliente.email']}"
+                     value="#{clienteController.searchForm.email}" maxlength="254"/>
+        <m:inputText id="telefonePesquisa" label="#{msg['cliente.telefone']}"
+                     value="#{clienteController.searchForm.telefone}" maxlength="30"/>
+        <m:inputText id="enderecoPesquisa" label="#{msg['cliente.endereco']}"
+                     value="#{clienteController.searchForm.endereco}" maxlength="500"/>
+    </ui:define>
+    <ui:define name="resultados">
+        <m:crudDataTable>
+            <t:column headerText="#{msg['cliente.nome']}" value="#{item.nome}" sortBy="#{item.nome}"/>
+            <t:column headerText="#{msg['cliente.cpf']}" value="#{item.cpf}" sortBy="#{item.cpf}"/>
+            <t:column headerText="#{msg['cliente.email']}" value="#{item.email}"/>
+            <t:column headerText="#{msg['cliente.telefone']}" value="#{item.telefone}"/>
+            <t:column headerText="#{msg['cliente.endereco']}" value="#{item.endereco}"/>
+        </m:crudDataTable>
+    </ui:define>
+    <ui:define name="editField">
+        <p:panelGrid columns="2" layout="grid" styleClass="form-grid">
+            <m:inputText id="nome" label="#{msg['cliente.nome']}" value="#{clienteController.editForm.nome}"
+                         required="true" maxlength="200"/>
+            <m:inputText id="cpf" label="#{msg['cliente.cpf']}" value="#{clienteController.editForm.cpf}"
+                         required="true" maxlength="14"/>
+            <m:inputText id="email" label="#{msg['cliente.email']}" value="#{clienteController.editForm.email}"
+                         required="true" maxlength="254"/>
+            <m:inputText id="telefone" label="#{msg['cliente.telefone']}"
+                         value="#{clienteController.editForm.telefone}" required="true" maxlength="30"/>
+            <m:inputTextarea id="endereco" label="#{msg['cliente.endereco']}"
+                             value="#{clienteController.editForm.endereco}" required="true" maxlength="500" rows="3"/>
+        </p:panelGrid>
+    </ui:define>
+</ui:composition>

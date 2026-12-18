@@ -8,8 +8,6 @@ import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.AssociationOverride;
 import jakarta.persistence.OrderColumn;
 import lombok.Getter;
 import lombok.Setter;
@@ -18,8 +16,6 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@AssociationOverride(name = "taxas", joinTable = @JoinTable(name = "e_sim_taxas",
-    joinColumns = @JoinColumn(name = "servico_id"), inverseJoinColumns = @JoinColumn(name = "taxa_id")))
 public class ESim extends Servico {
 
     @Column(length = 200)

@@ -5,7 +5,11 @@
     <ui:param name="crudController" value="#{contratoController}"/>
     <ui:param name="formId" value="contrato"/>
     <ui:define name="searchField">
-        <m:inputText id="cliente" label="#{msg['cliente']}" value="#{contratoController.searchForm.cliente}" maxlength="200"/>
+        <m:autoComplete id="clientePesquisa" label="#{msg['cliente']}"
+                        value="#{contratoController.searchForm.cliente}"
+                        completeMethod="#{clienteController.completeCliente}"
+                        var="cliente" itemLabel="#{cliente.autoCompleteLabel()}" itemValue="#{cliente}"
+                        converter="#{clienteConverter}" required="false" minQueryLength="0"/>
         <m:inputText id="numero" label="#{msg['campo.numero']}" value="#{contratoController.searchForm.numero}" maxlength="50"/>
         <m:autoComplete id="orcamentoPesquisa" label="#{msg['orcamento']}"
                         value="#{contratoController.searchForm.orcamento}"
@@ -23,12 +27,12 @@
             </p:column>
             <t:column headerText="#{msg['campo.numero']}" value="#{item.numero}"/>
             <t:column headerText="#{msg['orcamento']}" value="#{item.orcamento.numero}"/>
-            <t:column headerText="#{msg['cliente']}" value="#{item.cliente}"/>
+            <t:column headerText="#{msg['cliente']}" value="#{item.cliente.nome}"/>
             <t:column headerText="#{msg['campo.status']}" value="#{item.status.descricao}"/>
             <t:column headerText="#{msg['data.consulta.precos']}" value="#{item.dataConsultaPrecos}"
-                      />
+                      converter="instantGridConverter"/>
             <t:column headerText="#{msg['pre.reserva.valida.ate']}" value="#{item.preReservaValidaAte}"
-                      />
+                      converter="instantGridConverter"/>
         </p:dataTable>
     </ui:define>
     <ui:define name="editField">
@@ -41,8 +45,8 @@
                 <p:ajax event="itemSelect" listener="#{contratoController.selecionarOrcamento}"
                         process="@this" update=":crudContent"/>
             </m:autoComplete>
-            <m:inputText id="cliente" label="#{msg['cliente']}" value="#{contratoController.editForm.cliente}"
-                         required="true" maxlength="200"/>
+            <m:inputText id="cliente" label="#{msg['cliente']}" value="#{contratoController.editForm.cliente.nome}"
+                         readonly="true"/>
             <m:inputText id="consultor" label="#{msg['consultor']}" value="#{contratoController.editForm.consultor}"
                          maxlength="200"/>
             <m:datePicker id="dataDocumento" label="#{msg['data.documento']}"
@@ -59,6 +63,8 @@
             <m:datePicker id="preReservaValidaAte" label="#{msg['pre.reserva.valida.ate']}"
                           value="#{contratoController.preReservaValidaAte}" pattern="dd/MM/yyyy HH:mm"
                           showTime="true" required="true"/>
+            <m:inputTextarea id="condicoesPagamento" label="#{msg['condicoes.pagamento']}"
+                             value="#{contratoController.editForm.condicoesPagamento}" rows="5"/>
             <m:inputTextarea id="regras" label="#{msg['regras.contrato']}"
                              value="#{contratoController.editForm.regras}" rows="5"/>
             <m:inputTextarea id="observacoes" label="#{msg['observacoes']}"

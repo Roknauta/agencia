@@ -12,7 +12,6 @@ import com.roknauta.agencia.web.Msg;
 import jakarta.faces.view.ViewScoped;
 import lombok.Getter;
 import lombok.Setter;
-import org.apache.commons.collections4.CollectionUtils;
 import org.primefaces.PrimeFaces;
 import org.primefaces.event.SelectEvent;
 import org.springframework.stereotype.Component;
@@ -95,6 +94,12 @@ public class TrajetoAereoController extends ServicoControllerBase<TrajetoAereoDT
         this.companhiaAerea = event.getObject();
     }
 
+    public void dataPartidaSelecionada() {
+        if (trechoForm != null && trechoForm.getDataPartida() != null) {
+            trechoForm.setDataChegada(trechoForm.getDataPartida());
+        }
+    }
+
     public void confirmarTrecho() {
         if (trechoForm != null) {
             int index = editForm.getTrechos().indexOf(trechoForm);
@@ -166,12 +171,6 @@ public class TrajetoAereoController extends ServicoControllerBase<TrajetoAereoDT
     @Override
     protected void excluirDoOrcamento(Long idOrcamento, Long idServico) {
         service.excluirDoOrcamento(idOrcamento, idServico);
-    }
-
-    @Override
-    protected void atualizarResultados() {
-        setResult(getTrajetosDoOrcamento());
-        pesquisaRealizada = CollectionUtils.isNotEmpty(getResult());
     }
 
 }

@@ -1,6 +1,7 @@
 package com.roknauta.agencia.dto.documento;
 
 import com.roknauta.agencia.dto.CidadeDTO;
+import com.roknauta.agencia.dto.ClienteDTO;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +18,7 @@ import lombok.Setter;
 public abstract class DocumentoViagemDTO extends BaseDTO {
 
     private String numero;
-    private String cliente;
+    private ClienteDTO cliente;
     private String consultor;
     private LocalDate dataDocumento;
     private Moeda moeda = Moeda.BRL;

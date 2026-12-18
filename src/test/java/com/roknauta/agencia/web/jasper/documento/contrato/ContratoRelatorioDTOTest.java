@@ -67,7 +67,7 @@ class ContratoRelatorioDTOTest {
         assertEquals(1, relatorio.getTrajetosRodoviarios().size());
         assertEquals(1, relatorio.getHospedagens().size());
         assertEquals(2, relatorio.getTransfers().size());
-        assertEquals(2, relatorio.getAlugueis().size());
+        assertEquals(1, relatorio.getAlugueis().size());
         assertEquals(1, relatorio.getSegurosViagem().size());
         assertEquals(1, relatorio.getESims().size());
         assertFalse(relatorio.getClausulas().isEmpty());
@@ -81,5 +81,33 @@ class ContratoRelatorioDTOTest {
                 && bloco.getTexto().contains("Tipo de documento: CPF")
                 && bloco.getTexto().contains("Documento: 12345678900")
                 && bloco.getTexto().contains("Data de nascimento: 14/03/1988")));
+
+        assertEquals("Dados do contratante", relatorio.getConteudoContrato().getFirst().getTitulo());
+        assertEquals("""
+            Nome: Joana Exemplo
+            CPF: 000.000.000-00
+            Endereço: Rua Exemplo, 100, Belo Horizonte/MG (fictício)
+            E-mail: joana.exemplo@example.test
+            Telefone/WhatsApp: (31) 90000-0000 (fictício)""", relatorio.getConteudoContrato().getFirst().getTexto());
+
+        String passagens = relatorio.getConteudoContrato().stream()
+            .filter(bloco -> bloco.getTitulo().equals("Passagens aéreas")).findFirst().orElseThrow().getTexto();
+        assertTrue(passagens.contains("""
+            Voo: JJ1234
+            Aeroporto de Origem: Aeroporto CNF (CNF)
+            Aeroporto de Destino: Aeroporto GRU (GRU)
+            Partida: 10/02/2027 08:00
+            Chegada: 10/02/2027 09:15"""), passagens);
+        assertTrue(passagens.contains("""
+            Voo: JJ5678
+            Aeroporto de Origem: Aeroporto GRU (GRU)
+            Aeroporto de Destino: Aeroporto LIS (LIS)
+            Partida: 10/02/2027 12:00
+            Chegada: 10/02/2027 23:05"""), passagens);
+        assertTrue(passagens.indexOf("Voo: JJ5678") < passagens.indexOf("Bagagem:"), passagens);
+        assertTrue(passagens.indexOf("Bagagem:") < passagens.indexOf("Valor total IDA:"), passagens);
+        assertTrue(passagens.indexOf("Valor total IDA:") < passagens.indexOf("Voo: TP1020"), passagens);
+        assertTrue(passagens.indexOf("Voo: TP1020") < passagens.lastIndexOf("Bagagem:"), passagens);
+        assertTrue(passagens.lastIndexOf("Bagagem:") < passagens.indexOf("Valor total VOLTA:"), passagens);
     }
 }

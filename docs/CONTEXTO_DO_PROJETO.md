@@ -12,6 +12,10 @@ As entidades documentais representam serviços e dados reutilizáveis para três
 
 O fluxo começa no orçamento. Quando aprovado, ele serve de base para a emissão; o contrato registra a contratação formal. Informações comuns devem ser reaproveitadas entre as etapas, preservando o registro contratado e evitando que alterações posteriores reescrevam contratos já emitidos.
 
+## Campos comuns dos serviços
+
+Trajeto aéreo, hospedagem, seguro viagem, eSIM, transfer, trajeto rodoviário e aluguel de veículo herdam os campos de `Servico`. A especificação desses campos está em [Servico](documento/Servico.txt).
+
 ## Relatórios
 
 Os relatórios Jasper geram PDFs de orçamento, emissão e contrato. As classes em `web.jasper` são modelos específicos para apresentação dos relatórios; não substituem os DTOs espelho do domínio. Os templates ficam em `src/main/resources/reports`.

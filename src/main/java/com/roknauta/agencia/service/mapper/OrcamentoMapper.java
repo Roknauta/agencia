@@ -9,7 +9,7 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring",
     uses = {TransferMapper.class, HospedagemMapper.class, AluguelVeiculoMapper.class, SeguroViagemMapper.class,
         ESimMapper.class, ViajanteMapper.class, TrajetoAereoMapper.class, TrajetoRodoviarioMapper.class,
-        CidadeMapper.class})
+        CidadeMapper.class, ClienteMapper.class})
 public interface OrcamentoMapper {
 
     OrcamentoDTO toDTO(Orcamento entity);
@@ -17,10 +17,12 @@ public interface OrcamentoMapper {
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "dataEnvio", ignore = true)
     @Mapping(target = "dataInteresseCliente", ignore = true)
+    @Mapping(target = "cliente", ignore = true)
     Orcamento toEntity(OrcamentoDTO dto);
 
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "dataEnvio", ignore = true)
     @Mapping(target = "dataInteresseCliente", ignore = true)
+    @Mapping(target = "cliente", ignore = true)
     void updateEntity(OrcamentoDTO dto, @MappingTarget Orcamento entity);
 }

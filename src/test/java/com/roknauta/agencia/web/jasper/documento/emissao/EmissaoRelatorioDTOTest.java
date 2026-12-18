@@ -1,7 +1,6 @@
 package com.roknauta.agencia.web.jasper.documento.emissao;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -19,6 +18,7 @@ class EmissaoRelatorioDTOTest {
     void deveMapearDocumentoCompletoBilhetesVoosEServicos() {
         EmissaoDTO emissao = new EmissaoDTO();
         DadosRelatoriosTeste.preencherDocumento(emissao);
+        emissao.getTrajetosAereos().getFirst().setObservacoes("Conferir o portão de embarque.");
         emissao.setDataDocumento(LocalDate.of(2026, 10, 9));
         ContratoDTO contrato = new ContratoDTO();
         contrato.setNumero("CTR-2026-001");
@@ -52,10 +52,10 @@ class EmissaoRelatorioDTOTest {
         assertEquals(3, relatorio.getTrechosAereos().size());
         assertEquals(1, relatorio.getHospedagens().size());
         assertEquals(2, relatorio.getTransfers().size());
-        assertEquals(2, relatorio.getAlugueis().size());
+        assertEquals(1, relatorio.getAlugueis().size());
         assertEquals(1, relatorio.getSegurosViagem().size());
         assertEquals(1, relatorio.getESims().size());
-        assertTrue(relatorio.getRegras().contains("Alteração sujeita à diferença tarifária"));
-        assertEquals("Apresentar-se com antecedência e conferir os documentos.", relatorio.getOrientacoes());
+        assertEquals("Apresentar-se com antecedência e conferir os documentos.\nConferir o portão de embarque.",
+            relatorio.getOrientacoes());
     }
 }

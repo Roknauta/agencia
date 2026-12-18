@@ -58,9 +58,9 @@ public class AeroportoService extends CrudServiceBase<Aeroporto, AeroportoDTO> {
         return repository.buscar(nome, cidadeId, codigoIata).stream().map(this::toDTO).toList();
     }
 
-    public List<AeroportoDTO> findByNome(String nome) {
-        String filtro = StringUtils.defaultString(StringUtils.trimToNull(nome));
-        return repository.buscar(filtro, null, "").stream().map(this::toDTO).toList();
+    public List<AeroportoDTO> findByNomeOuCodigoIata(String texto) {
+        String filtro = StringUtils.defaultString(StringUtils.trimToNull(texto));
+        return repository.buscarPorNomeOuCodigoIata(filtro).stream().map(this::toDTO).toList();
     }
 
     private Cidade cidadeReference(AeroportoDTO dto) {

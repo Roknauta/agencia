@@ -17,6 +17,7 @@ import java.util.StringJoiner;
 
 import com.roknauta.agencia.dto.AgenciaDTO;
 import com.roknauta.agencia.dto.documento.ContratoDTO;
+import com.roknauta.agencia.domain.documento.FormaPagamento;
 import com.roknauta.agencia.web.jasper.JasperUtils;
 import com.roknauta.agencia.web.jasper.documento.comum.BlocoTextoRelatorioDTO;
 import com.roknauta.agencia.web.jasper.documento.comum.DocumentoViagemRelatorioDTO;
@@ -48,6 +49,7 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
     private String cadasturAgencia;
     private String horarioAgencia;
     private String urgenciaAgencia;
+    private String dadosPagamentoAgencia;
     private List<BlocoTextoRelatorioDTO> clausulas = new ArrayList<>();
     private List<BlocoTextoRelatorioDTO> conteudoContrato = new ArrayList<>();
 
@@ -73,8 +75,9 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
             cadasturAgencia = agencia.getCadastur();
             horarioAgencia = agencia.getHorario();
             urgenciaAgencia = agencia.getUrgencia();
+            dadosPagamentoAgencia = montarDadosPagamentoAgencia(agencia);
         }
-        clausulas = carregarClausulas();
+        clausulas = carregarClausulas().stream().map(this::preencherIdentificacaoDasPartes).toList();
         conteudoContrato = montarConteudoContrato(contrato);
     }
 
@@ -93,8 +96,9 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
 
     private List<BlocoTextoRelatorioDTO> montarConteudoContrato(ContratoDTO contrato) {
         List<BlocoTextoRelatorioDTO> blocos = new ArrayList<>();
-        adicionar(blocos, "AMOSTRA DE TESTE — DADOS E CONDIÇÕES FICTÍCIOS",
-            "Documento demonstrativo para revisão. Não é oferta, reserva, contrato para assinatura nem instrução de pagamento. Dados, empresas, fornecedores, documentos, localizadores, regras e valores foram inventados para teste.");
+        adicionar(blocos, "Dados do contratante",
+            juntar(linha("Nome", getCliente()), linha("CPF", getCpfCliente()), linha("Endereço", getEnderecoCliente()),
+                linha("E-mail", getEmailCliente()), linha("Telefone/WhatsApp", getTelefoneCliente())));
         adicionar(blocos, "Dados da agência",
             juntar(linha("Razão social", razaoSocialAgencia), linha("CNPJ", cnpjAgencia),
                 linha("Endereço", enderecoAgencia), linha("Representante", representanteAgencia),
@@ -102,6 +106,7 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
                 linha("Telefone/WhatsApp", telefoneAgencia), linha("Horário de atendimento", horarioAgencia),
                 linha("Plantão durante a viagem", telefoneAgencia == null || telefoneAgencia.isBlank() ? urgenciaAgencia
                     : "Ligue para " + telefoneAgencia)));
+        adicionar(blocos, "Formas e dados de pagamento da agência", dadosPagamentoAgencia);
         adicionar(blocos, "Viajantes",
             getViajantes().stream().map(viajante -> juntar(linha("Nome", viajante.getNome()),
                 linha("Tipo de documento", viajante.getTipoDocumento()), linha("Documento", viajante.getDocumento()),
@@ -111,10 +116,7 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
             juntar(linha("Preços consultados em", dataConsultaPrecos),
                 linha("Referência da pré-reserva", referenciaPreReserva),
                 linha("Pré-reserva válida até", preReservaValidaAte)));
-        if (contrato.getOrcamento() != null && contrato.getOrcamento().getPagamento() != null
-            && !contrato.getOrcamento().getPagamento().isBlank()) {
-            adicionar(blocos, "Forma e condições de pagamento", contrato.getOrcamento().getPagamento());
-        }
+        adicionar(blocos, "Forma e condições de pagamento", contrato.getCondicoesPagamento());
         adicionar(blocos, "Passagens aéreas", reservasAereas());
         getTrajetosRodoviarios().forEach(trajeto -> adicionar(blocos, "Passagem rodoviária",
             juntar(linha("Transportadora", trajeto.getTransportadora()),
@@ -178,10 +180,6 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
     private String reservasAereas() {
         StringJoiner texto = new StringJoiner("\n\n");
         for (TrajetoAereoRelatorioDTO trajeto : getTrajetosAereos()) {
-            if (trajeto.getBagagens() != null) {
-                trajeto.getBagagens().forEach(bagagem -> adicionarLinha(texto, "Bagagem",
-                    bagagem.getQuantidade() + " " + bagagem.getDescricaoRelatorio()));
-            }
             for (var voo : trajeto.getVoos()) {
                 StringJoiner trechoTexto = new StringJoiner("\n");
                 adicionarLinha(trechoTexto, "Sentido", trajeto.getSentido());
@@ -190,10 +188,18 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
                 adicionarLinha(trechoTexto, "Localizador", voo.getLocalizador());
                 adicionarLinha(trechoTexto, "Cabine", voo.getCabine());
                 adicionarLinha(trechoTexto, "Tarifa", voo.getTarifa());
-                adicionarLinha(trechoTexto, "Voo",
-                    formatarLista(" ", voo.getNumero(), formatarLista(" → ", voo.getOrigem(), voo.getDestino()),
-                        dataHora(voo.getSaida()), dataHora(voo.getChegada())));
+                adicionarLinha(trechoTexto, "Voo", voo.getNumero());
+                adicionarLinha(trechoTexto, "Aeroporto de Origem", voo.getOrigem());
+                adicionarLinha(trechoTexto, "Aeroporto de Destino", voo.getDestino());
+                adicionarLinha(trechoTexto, "Partida", voo.getSaida());
+                adicionarLinha(trechoTexto, "Chegada", voo.getChegada());
                 texto.add(trechoTexto.toString());
+            }
+            if (trajeto.getBagagens() != null && !trajeto.getBagagens().isEmpty()) {
+                StringJoiner bagagens = new StringJoiner("\n");
+                trajeto.getBagagens().forEach(bagagem -> adicionarLinha(bagagens, "Bagagem",
+                    bagagem.getQuantidade() + " " + bagagem.getDescricaoRelatorio()));
+                texto.add(bagagens.toString());
             }
             adicionarLinha(texto, "Valor total " + trajeto.getSentido(), trajeto.getValorTotal());
         }
@@ -210,6 +216,35 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
         total = somar(total, getSegurosViagem().stream().map(item -> item.getValorTotal()).toList());
         total = somar(total, getESims().stream().map(item -> item.getValorTotal()).toList());
         return total;
+    }
+
+    private String montarDadosPagamentoAgencia(AgenciaDTO agencia) {
+        if (agencia == null) {
+            return null;
+        }
+        String formasAceitas = agencia.getFormasPagamentoAceitas() == null ? null
+            : agencia.getFormasPagamentoAceitas().stream().filter(Objects::nonNull)
+                .map(ContratoRelatorioDTO::descricaoFormaPagamento).collect(java.util.stream.Collectors.joining(", "));
+        boolean dadosBancariosInformados =
+            agencia.getBanco() != null || agencia.getCodigoBanco() != null || agencia.getAgenciaBancaria() != null
+                || agencia.getContaBancaria() != null || agencia.getChavePix() != null;
+        return juntar(linha("Meios aceitos", formasAceitas), linha("Banco", agencia.getBanco()),
+            linha("Código do banco", agencia.getCodigoBanco()), linha("Agência", agencia.getAgenciaBancaria()),
+            linha("Conta", agencia.getContaBancaria()), linha("Tipo de conta", agencia.getTipoConta()),
+            linha("Titular", agencia.getTitularConta()),
+            linha("Documento do titular", agencia.getDocumentoTitularConta()),
+            linha("Chave Pix", agencia.getChavePix()),
+            linha("Aviso de segurança", dadosBancariosInformados ? agencia.getAvisoPagamento() : null));
+    }
+
+    private static String descricaoFormaPagamento(FormaPagamento forma) {
+        return switch (forma) {
+            case PIX -> "Pix";
+            case CARTAO_CREDITO -> "Cartão de crédito";
+            case CARTAO_DEBITO -> "Cartão de débito";
+            case BOLETO -> "Boleto";
+            case TRANSFERENCIA -> "Transferência bancária";
+        };
     }
 
     private static BigDecimal somar(BigDecimal total, List<BigDecimal> valores) {
@@ -284,10 +319,6 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
         return texto.toString();
     }
 
-    private static String dataHora(java.time.LocalDateTime dataHora) {
-        return dataHora == null ? null : dataHora.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
-    }
-
     private static String juntar(Object... valores) {
         return java.util.Arrays.stream(valores).filter(Objects::nonNull).map(Object::toString)
             .filter(valor -> !valor.isBlank()).collect(java.util.stream.Collectors.joining("\n"));
@@ -349,5 +380,23 @@ public class ContratoRelatorioDTO extends DocumentoViagemRelatorioDTO {
         boolean destaque = Boolean.parseBoolean(partes[1].trim());
         String texto = partes[2].trim();
         return new BlocoTextoRelatorioDTO(titulo, texto, destaque);
+    }
+
+    private BlocoTextoRelatorioDTO preencherIdentificacaoDasPartes(BlocoTextoRelatorioDTO bloco) {
+        String texto = bloco.getTexto().replace("[Razão social]", textoOuNaoInformado(razaoSocialAgencia))
+            .replace("[CNPJ]", textoOuNaoInformado(cnpjAgencia))
+            .replace("[endereço]", textoOuNaoInformado(enderecoAgencia))
+            .replace("[número]", textoOuNaoInformado(cadasturAgencia))
+            .replace("[representante]", textoOuNaoInformado(representanteAgencia))
+            .replace("[nome completo da pessoa física]", textoOuNaoInformado(getCliente()))
+            .replace("[CPF]", textoOuNaoInformado(getCpfCliente()))
+            .replace("[endereço completo]", textoOuNaoInformado(getEnderecoCliente()))
+            .replace("[telefone/WhatsApp e e-mail]",
+                juntar(linha("Telefone/WhatsApp", getTelefoneCliente()), linha("E-mail", getEmailCliente())));
+        return new BlocoTextoRelatorioDTO(bloco.getTitulo(), texto, bloco.getDestaque());
+    }
+
+    private static String textoOuNaoInformado(String valor) {
+        return valor == null || valor.isBlank() ? "não informado" : valor;
     }
 }

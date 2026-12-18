@@ -1,0 +1,73 @@
+<ui:composition xmlns:ui="jakarta.faces.facelets" xmlns:m="jakarta.faces.composite/resources/components"
+                xmlns:p="http://primefaces.org/ui" xmlns:t="http://agencia.com/jsf"
+                xmlns:f="jakarta.faces.core" template="/layout/crud.xhtml">
+    <ui:param name="crudController" value="#{transferController}"/>
+    <ui:param name="formId" value="transfer"/>
+    <ui:define name="searchField">
+        <m:autoComplete id="orcamentoPesquisa" label="#{msg['orcamento']}"
+                        value="#{transferController.orcamento}"
+                        completeMethod="#{transferController.completeOrcamento}"
+                        var="orcamento" itemLabel="#{orcamento.autoCompleteLabel()}" itemValue="#{orcamento}"
+                        converter="#{orcamentoConverter}" required="false" minQueryLength="0">
+            <p:ajax event="itemSelect" listener="#{transferController.orcamentoSelect}"
+                    process="@this" update=":crudContent"/>
+        </m:autoComplete>
+    </ui:define>
+    <ui:define name="resultados">
+        <m:crudDataTable>
+            <t:column headerText="#{msg['prestador']}" value="#{item.prestador}"/>
+            <t:column headerText="#{msg['transfer.tipo']}" value="#{item.tipo.descricao}"/>
+            <t:column headerText="#{msg['campo.origem']}" value="#{item.origem}"/>
+            <t:column headerText="#{msg['campo.destino']}" value="#{item.destino}"/>
+            <t:column headerText="#{msg['data.hora']}" value="#{item.dataHora}"
+                      converter="localDateTimeGridConverter"/>
+            <t:column headerText="#{msg['passageiros']}" value="#{item.passageiros}"/>
+            <t:column headerText="#{msg['valor.total']}" value="#{item.valorTotal}"
+                      converter="bigDecimalGridConverter" prefix="#{item.moeda.simbolo} "/>
+        </m:crudDataTable>
+    </ui:define>
+    <ui:define name="editField">
+        <p:panelGrid columns="3" layout="grid" styleClass="form-grid">
+            <m:autoComplete id="orcamento" label="#{msg['orcamento']}"
+                            value="#{transferController.orcamento}"
+                            completeMethod="#{transferController.completeOrcamento}"
+                            var="orcamento" itemLabel="#{orcamento.autoCompleteLabel()}" itemValue="#{orcamento}"
+                            converter="#{orcamentoConverter}" required="true" minQueryLength="0">
+                <p:ajax event="itemSelect" listener="#{transferController.orcamentoSelect}"
+                        process="@this" update="@form"/>
+            </m:autoComplete>
+            <m:inputText id="prestador" label="#{msg['prestador']}"
+                         value="#{transferController.editForm.prestador}" required="true" maxlength="200"/>
+            <m:selectOneMenu id="tipo" label="#{msg['transfer.tipo']}"
+                             value="#{transferController.editForm.tipo}" required="true">
+                <f:selectItem itemLabel="#{msg['selecione']}" noSelectionOption="true"/>
+                <f:selectItems value="#{transferController.tiposTransfer}" var="tipo"
+                               itemValue="#{tipo}" itemLabel="#{tipo.descricao}"/>
+            </m:selectOneMenu>
+            <m:inputText id="localizador" label="#{msg['localizador']}"
+                         value="#{transferController.editForm.localizador}" maxlength="100"/>
+            <m:inputText id="origem" label="#{msg['campo.origem']}"
+                         value="#{transferController.editForm.origem}" required="true" maxlength="1000"/>
+            <m:inputText id="destino" label="#{msg['campo.destino']}"
+                         value="#{transferController.editForm.destino}" required="true" maxlength="1000"/>
+            <m:datePicker id="dataHora" label="#{msg['data.hora']}"
+                          value="#{transferController.editForm.dataHora}" pattern="dd/MM/yyyy HH:mm"
+                          showTime="true" required="true"/>
+            <m:inputText id="fusoHorario" label="#{msg['cidade.fuso.horario']}"
+                         value="#{transferController.editForm.fusoHorario}" maxlength="50"/>
+            <m:inputNumber id="passageiros" label="#{msg['passageiros']}"
+                           value="#{transferController.editForm.passageiros}" minValue="1"
+                           decimalPlaces="0" required="true"/>
+        </p:panelGrid>
+        <ui:include src="/resources/components/servicoFields.xhtml">
+            <ui:param name="servico" value="#{transferController.editForm}"/>
+            <ui:param name="controller" value="#{transferController}"/>
+        </ui:include>
+    </ui:define>
+    <ui:define name="contentDialogs">
+        <ui:include src="servico-taxa-dialog.xhtml">
+            <ui:param name="controller" value="#{transferController}"/>
+            <ui:param name="formId" value="transfer"/>
+        </ui:include>
+    </ui:define>
+</ui:composition>

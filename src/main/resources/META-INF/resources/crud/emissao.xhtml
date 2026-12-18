@@ -7,8 +7,11 @@
     <ui:define name="searchField">
         <m:inputText id="numeroPesquisa" label="#{msg['campo.numero']}"
                      value="#{emissaoController.searchForm.numero}" maxlength="50"/>
-        <m:inputText id="clientePesquisa" label="#{msg['cliente']}"
-                     value="#{emissaoController.searchForm.cliente}" maxlength="200"/>
+        <m:autoComplete id="clientePesquisa" label="#{msg['cliente']}"
+                        value="#{emissaoController.searchForm.cliente}"
+                        completeMethod="#{clienteController.completeCliente}"
+                        var="cliente" itemLabel="#{cliente.autoCompleteLabel()}" itemValue="#{cliente}"
+                        converter="#{clienteConverter}" required="false" minQueryLength="0"/>
     </ui:define>
     <ui:define name="resultados">
         <p:dataTable id="registros" rendered="#{emissaoController.pesquisaRealizada}"
@@ -31,7 +34,7 @@
             </p:column>
             <t:column headerText="#{msg['campo.numero']}" value="#{item.numero}"/>
             <t:column headerText="#{msg['contrato']}" value="#{item.contrato.numero}"/>
-            <t:column headerText="#{msg['cliente']}" value="#{item.cliente}"/>
+            <t:column headerText="#{msg['cliente']}" value="#{item.cliente.nome}"/>
             <t:column headerText="#{msg['campo.origem']}" value="#{item.origem.nome}"/>
             <t:column headerText="#{msg['campo.destino']}" value="#{item.destino}"/>
             <t:column headerText="#{msg['data.documento']}" value="#{item.dataDocumento}"
@@ -43,14 +46,14 @@
             <m:autoComplete id="contrato" label="#{msg['contrato']}"
                             value="#{emissaoController.contratoSelecionado}"
                             completeMethod="#{emissaoController.completeContrato}"
-                            var="contrato" itemLabel="#{contrato.numero} - #{contrato.cliente}"
+                            var="contrato" itemLabel="#{contrato.autoCompleteLabel()}"
                             itemValue="#{contrato}" converter="#{contratoConverter}"
                             required="true" disabled="#{emissaoController.editForm.id ne null}"
                             minQueryLength="0">
                 <p:ajax event="itemSelect" listener="#{emissaoController.selecionarContrato}"
                         process="@this" update=":crudContent"/>
             </m:autoComplete>
-            <m:inputText id="cliente" label="#{msg['cliente']}" value="#{emissaoController.editForm.cliente}"
+            <m:inputText id="cliente" label="#{msg['cliente']}" value="#{emissaoController.editForm.cliente.nome}"
                          readonly="true"/>
             <m:inputText id="origem" label="#{msg['campo.origem']}" value="#{emissaoController.editForm.origem.nome}"
                          readonly="true"/>
@@ -88,7 +91,7 @@
                 <t:column headerText="#{msg['viajante.nome']}" value="#{bilhete.viajante.nome}"/>
                 <t:column headerText="#{msg['numero.voo']}" value="#{bilhete.trechoAereo.voo.numero}"/>
                 <t:column headerText="#{msg['campo.partida']}" value="#{bilhete.trechoAereo.dataPartida}"
-                          converter="localDateTimeGridConverter"/>
+                          converter="localDateConverter"/>
                 <t:column headerText="#{msg['numero.bilhete']}" value="#{bilhete.numeroBilhete}"/>
                 <t:column headerText="#{msg['assento']}" value="#{bilhete.assento}"/>
             </p:dataTable>

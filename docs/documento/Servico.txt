@@ -1,0 +1,19 @@
+Especificação dos campos comuns de Servico
+
+Servico é uma superclasse persistente compartilhada por TrajetoAereo, Hospedagem,
+SeguroViagem, ESim, Transfer, TrajetoRodoviario e AluguelVeiculo. Seus campos são herdados pelas entidades e DTOs correspondentes.
+
+Campo reembolso:
+- Tipo Java: String
+- Persistência: coluna CLOB em cada tabela de serviço concreto
+- Obrigatório: não
+- Conteúdo: condições e orientações de reembolso do serviço
+- Interface: inputTextarea com rótulo Reembolso, no bloco comum de valores e condições
+- Limite na interface: 3000 caracteres, seguindo os demais textos de condições
+- Telas: trajeto-aereo.xhtml, hospedagem.xhtml, seguro-viagem.xhtml e e-sim.xhtml
+- Cadastro e edição: preservar o texto ao salvar e ao carregar o serviço
+- Mapeamento: implícito nos mappers MapStruct, inclusive na atualização de registros
+- Pesquisa: não compõe filtros nem colunas dos resultados
+- Relatórios: apresentar Reembolso entre Cancelamento e Observações nas condições
+  dos serviços de orçamento, emissão e contrato; omitir quando não informado
+- Registros existentes: o campo pode permanecer nulo

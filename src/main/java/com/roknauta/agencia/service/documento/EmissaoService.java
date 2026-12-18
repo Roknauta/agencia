@@ -67,8 +67,8 @@ public class EmissaoService implements CrudService<EmissaoDTO> {
     @Transactional(readOnly = true)
     public List<EmissaoDTO> buscar(EmissaoDTO filtro) {
         String numero = StringUtils.defaultString(StringUtils.trimToNull(filtro.getNumero()));
-        String cliente = StringUtils.defaultString(StringUtils.trimToNull(filtro.getCliente()));
-        return repository.buscar(numero, cliente).stream().map(mapper::toDTO).toList();
+        Long clienteId = filtro.getCliente() == null ? null : filtro.getCliente().getId();
+        return repository.buscar(numero, clienteId).stream().map(mapper::toDTO).toList();
     }
 
     @Override
@@ -126,6 +126,7 @@ public class EmissaoService implements CrudService<EmissaoDTO> {
             }
             entidade = mapper.toEntity(dto);
             entidade.setContrato(contrato);
+            entidade.setCliente(contrato.getCliente());
             limparIdsDosItensCopiados(entidade);
         } else {
             entidade = repository.findById(dto.getId())

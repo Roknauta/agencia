@@ -3,11 +3,11 @@
         <cc:attribute name="id" default="registros"/>
         <cc:attribute name="emptyMessage" default="#{msg['nenhum.registro.encontrado']}"/>
         <cc:attribute name="showGridlines" type="java.lang.Boolean" default="true"/>
-        <cc:attribute name="reflow" type="java.lang.Boolean" default="true"/>
-        <cc:attribute name="paginator" type="java.lang.Boolean" default="false"/>
-        <cc:attribute name="rows" type="java.lang.Integer"/>
-        <cc:attribute name="paginatorPosition" default="bottom"/>
-        <cc:attribute name="rowsPerPageTemplate"/>
+        <cc:attribute name="reflow" type="java.lang.Boolean" default="false"/>
+        <cc:attribute name="paginator" type="java.lang.Boolean" default="true"/>
+        <cc:attribute name="rows" type="java.lang.Integer" default="10"/>
+        <cc:attribute name="paginatorPosition" default="top"/>
+        <cc:attribute name="rowsPerPageTemplate" default="10,20,30,40,50,60,70,80,90,100"/>
         <cc:attribute name="disabled" type="java.lang.Boolean" default="false"/>
         <cc:attribute name="readOnly" type="java.lang.Boolean" default="false"/>
         <cc:attribute name="confirmHeader" default="#{msg['interface.excluir.registro']}"/>

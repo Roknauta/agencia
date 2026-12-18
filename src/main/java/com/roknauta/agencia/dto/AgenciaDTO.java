@@ -1,5 +1,9 @@
 package com.roknauta.agencia.dto;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import com.roknauta.agencia.domain.documento.FormaPagamento;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -20,4 +24,14 @@ public class AgenciaDTO extends BaseDTO {
     private String cadastur;
     private String horario;
     private String urgencia;
+    private List<FormaPagamento> formasPagamentoAceitas = new ArrayList<>();
+    private String banco;
+    private String codigoBanco;
+    private String agenciaBancaria;
+    private String contaBancaria;
+    private String tipoConta;
+    private String titularConta;
+    private String documentoTitularConta;
+    private String chavePix;
+    private String avisoPagamento;
 }

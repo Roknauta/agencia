@@ -45,6 +45,18 @@ public class TrajetoAereoRelatorioDTO extends ServicoRelatorioDTO {
             .distinct().collect(Collectors.joining(" • "));
     }
 
+    public List<ReservaAereaRelatorioDTO> getReservasAereas() {
+        return voos.stream()
+            .map(voo -> new ReservaAereaRelatorioDTO(
+                normalizar(voo.getCompanhia() == null ? null : voo.getCompanhia().getNome()),
+                normalizar(voo.getLocalizador()), normalizar(voo.getCabine())))
+            .distinct().toList();
+    }
+
+    private static String normalizar(String valor) {
+        return valor == null || valor.isBlank() ? null : valor.strip();
+    }
+
     public String getResumoTarifa() {
         return voos.stream().map(VooRelatorioDTO::getTarifa).filter(texto -> texto != null && !texto.isBlank())
             .distinct().collect(Collectors.joining(" • "));

@@ -13,12 +13,13 @@ import org.mapstruct.Named;
 @Mapper(componentModel = "spring",
     uses = {TransferMapper.class, HospedagemMapper.class, AluguelVeiculoMapper.class, SeguroViagemMapper.class,
         ESimMapper.class, ViajanteMapper.class, TrajetoAereoMapper.class, TrajetoRodoviarioMapper.class,
-        CidadeMapper.class})
+        CidadeMapper.class, ClienteMapper.class})
 public interface ContratoMapper {
 
     ContratoDTO toDTO(Contrato entity);
 
     @Mapping(target = "orcamento", ignore = true)
+    @Mapping(target = "cliente", ignore = true)
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "dataAceite", ignore = true)
     @Mapping(target = "canalAceite", ignore = true)
@@ -27,6 +28,7 @@ public interface ContratoMapper {
     Contrato toEntity(ContratoDTO dto);
 
     @Mapping(target = "orcamento", ignore = true)
+    @Mapping(target = "cliente", ignore = true)
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "dataAceite", ignore = true)
     @Mapping(target = "canalAceite", ignore = true)
@@ -44,5 +46,6 @@ public interface ContratoMapper {
     @Mapping(target = "id", source = "id")
     @Mapping(target = "numero", source = "numero")
     @Mapping(target = "status", source = "status")
+    @Mapping(target = "cliente", source = "cliente", qualifiedByName = "clienteReference")
     ContratoDTO toContratoReference(Contrato contrato);
 }

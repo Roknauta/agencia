@@ -12,6 +12,8 @@
                              value="#{servico.regrasAlteracao}" maxlength="3000"/>
             <m:inputTextarea id="regrasCancelamento" label="#{msg['regras.cancelamento']}"
                              value="#{servico.regrasCancelamento}" maxlength="3000"/>
+            <m:inputTextarea id="reembolso" label="#{msg['reembolso']}"
+                             value="#{servico.reembolso}" maxlength="3000"/>
             <m:inputTextarea id="observacoes" label="#{msg['observacoes']}"
                              value="#{servico.observacoes}" maxlength="3000"/>
             <m:inputNumber id="valor" label="#{msg['valor']}" value="#{servico.valor}"
@@ -35,7 +37,8 @@
                 <p:commandButton icon="pi pi-trash" title="#{msg['excluir']}" action="#{controller.removerTaxa(taxa)}" process="@this" update="taxasTabela"/>
             </p:column>
             <t:column headerText="#{msg['tipo.taxa']}" value="#{taxa.tipoTaxa.nome}"/>
-            <t:column headerText="#{msg['valor']}" value="#{taxa.moeda.simbolo} #{taxa.valor}"/>
+            <t:column headerText="#{msg['valor']}" value="#{taxa.valor}"
+                      converter="bigDecimalGridConverter" prefix="#{taxa.moeda.simbolo} "/>
         </p:dataTable>
     </p:panel>
 </ui:composition>

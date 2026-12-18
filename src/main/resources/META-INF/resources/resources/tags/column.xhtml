@@ -9,11 +9,14 @@
         <!--<f:facet name="header">
             <h:outputText value="#{headerText}"/>
         </f:facet>-->
-        <h:outputText value="#{value}">
-            <c:if test="#{not empty converter}">
-                <f:converter converterId="#{converter}"/>
-            </c:if>
-            <ui:insert/>
-        </h:outputText>
+        <h:panelGroup layout="inline">
+            <h:outputText value="#{prefix}" rendered="#{not empty prefix}"/>
+            <h:outputText value="#{value}">
+                <c:if test="#{not empty converter}">
+                    <f:converter converterId="#{converter}"/>
+                </c:if>
+                <ui:insert/>
+            </h:outputText>
+        </h:panelGroup>
     </p:column>
 </ui:composition>

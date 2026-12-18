@@ -8,7 +8,7 @@
         <m:autoComplete id="orcamentoPesquisa" label="#{msg['orcamento']}"
                         value="#{trajetoAereoController.orcamento}"
                         completeMethod="#{trajetoAereoController.completeOrcamento}"
-                        var="orcamento" itemLabel="#{orcamento.numero} #{orcamento.cliente}" itemValue="#{orcamento}"
+                        var="orcamento" itemLabel="#{orcamento.autoCompleteLabel()}" itemValue="#{orcamento}"
                         converter="#{orcamentoConverter}" required="true" minQueryLength="0">
             <p:ajax event="itemSelect" listener="#{trajetoAereoController.orcamentoSelect}" process="@this" update=":crudContent"/>
         </m:autoComplete>
@@ -17,7 +17,8 @@
         <m:crudDataTable>
             <t:column headerText="#{msg['sentido']}" value="#{item.sentido}"/>
             <t:column headerText="#{msg['voos']}" value="#{item.trechos.size()}"/>
-            <t:column headerText="#{msg['valor.total']}" value="#{item.moeda.simbolo} #{item.valorTotal}"/>
+            <t:column headerText="#{msg['valor.total']}" value="#{item.valorTotal}"
+                      converter="bigDecimalGridConverter" prefix="#{item.moeda.simbolo} "/>
         </m:crudDataTable>
     </ui:define>
     <ui:define name="editField">

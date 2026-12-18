@@ -44,6 +44,31 @@ class HospedagemRelatorioDTOTest {
         assertEquals(0, relatorio.getParesFotos().size());
     }
 
+    @Test
+    void deveApresentarReembolsoNasCondicoesDoServico() {
+        HospedagemDTO hospedagem = new HospedagemDTO();
+        hospedagem.setReembolso("Devolução em até 30 dias.");
+
+        HospedagemRelatorioDTO relatorio = new HospedagemRelatorioDTO(hospedagem);
+
+        assertEquals(hospedagem.getReembolso(), relatorio.getReembolso());
+        assertEquals("Reembolso: Devolução em até 30 dias.", relatorio.getResumoCondicoes());
+        assertEquals(1, relatorio.getCondicoesRelatorio().size());
+        assertEquals("Reembolso", relatorio.getCondicoesRelatorio().getFirst().getRotulo());
+        assertEquals(hospedagem.getReembolso(), relatorio.getCondicoesRelatorio().getFirst().getValor());
+    }
+
+    @Test
+    void deveOmitirReembolsoNaoInformado() {
+        HospedagemDTO hospedagem = new HospedagemDTO();
+        hospedagem.setReembolso(" ");
+
+        HospedagemRelatorioDTO relatorio = new HospedagemRelatorioDTO(hospedagem);
+
+        assertEquals("", relatorio.getResumoCondicoes());
+        assertEquals(List.of(), relatorio.getCondicoesRelatorio());
+    }
+
     private static FotoHospedagemDTO foto(byte conteudo) {
         FotoHospedagemDTO foto = new FotoHospedagemDTO();
         foto.setConteudo(new byte[] {conteudo});

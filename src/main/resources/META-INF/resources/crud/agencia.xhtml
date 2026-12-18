@@ -30,5 +30,31 @@
                             var="cidade" itemLabel="#{cidade.nome}" itemValue="#{cidade}"
                             converter="#{cidadeConverter}" required="true" minQueryLength="1"/>
         </p:panelGrid>
+                    <p:fieldset legend="#{msg['agencia.dados.pagamento']}" style="grid-column: 1 / -1">
+        <p:panelGrid columns="2" layout="grid" styleClass="form-grid">
+            <m:selectManyCheckbox id="formasPagamentoAceitas"
+                                  label="#{msg['agencia.formas.pagamento.aceitas']}"
+                                  value="#{agenciaController.editForm.formasPagamentoAceitas}"
+                                  items="#{agenciaController.formasPagamentoDisponiveis}"/>
+            <m:inputText id="banco" label="#{msg['agencia.banco']}"
+                         value="#{agenciaController.editForm.banco}" maxlength="120"/>
+            <m:inputText id="codigoBanco" label="#{msg['agencia.codigo.banco']}"
+                         value="#{agenciaController.editForm.codigoBanco}" maxlength="10"/>
+            <m:inputText id="agenciaBancaria" label="#{msg['agencia.agencia.bancaria']}"
+                         value="#{agenciaController.editForm.agenciaBancaria}" maxlength="20"/>
+            <m:inputText id="contaBancaria" label="#{msg['agencia.conta.bancaria']}"
+                         value="#{agenciaController.editForm.contaBancaria}" maxlength="30"/>
+            <m:inputText id="tipoConta" label="#{msg['agencia.tipo.conta']}"
+                         value="#{agenciaController.editForm.tipoConta}" maxlength="30"/>
+            <m:inputText id="titularConta" label="#{msg['agencia.titular.conta']}"
+                         value="#{agenciaController.editForm.titularConta}" maxlength="200"/>
+            <m:inputText id="documentoTitularConta" label="#{msg['agencia.documento.titular.conta']}"
+                         value="#{agenciaController.editForm.documentoTitularConta}" maxlength="18"/>
+            <m:inputText id="chavePix" label="#{msg['agencia.chave.pix']}"
+                         value="#{agenciaController.editForm.chavePix}" maxlength="200"/>
+            <m:inputTextarea id="avisoPagamento" label="#{msg['agencia.aviso.pagamento']}"
+                             value="#{agenciaController.editForm.avisoPagamento}" maxlength="500" rows="3"/>
+        </p:panelGrid>
+                    </p:fieldset>
     </ui:define>
 </ui:composition>

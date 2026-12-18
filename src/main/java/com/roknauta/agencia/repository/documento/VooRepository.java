@@ -22,14 +22,16 @@ public interface VooRepository extends JpaRepository<Voo, Long> {
         join fetch voo.destino destino
         join fetch destino.cidadeAtendida destinoCidade
         left join fetch destinoCidade.pais
-        where (:numero = '' or lower(voo.numero) like lower(concat('%', :numero, '%')))
+        where (:texto = '' or lower(voo.numero) like lower(concat('%', :texto, '%'))
+          or lower(origem.codigoIata) like lower(concat('%', :texto, '%'))
+          or lower(destino.codigoIata) like lower(concat('%', :texto, '%')))
           and (:companhiaId is null or companhia.id = :companhiaId)
           and (:origemId is null or origem.id = :origemId)
           and (:destinoId is null or destino.id = :destinoId)
           and (:dataReferencia is null or voo.dataReferencia = :dataReferencia)
         order by voo.dataReferencia desc, voo.numero
         """)
-    List<Voo> buscar(@Param("numero") String numero, @Param("companhiaId") Long companhiaId,
+    List<Voo> buscar(@Param("texto") String texto, @Param("companhiaId") Long companhiaId,
         @Param("origemId") Long origemId, @Param("destinoId") Long destinoId,
         @Param("dataReferencia") LocalDate dataReferencia);
 }

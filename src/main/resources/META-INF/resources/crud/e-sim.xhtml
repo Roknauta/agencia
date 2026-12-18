@@ -20,7 +20,8 @@
             <t:column headerText="#{msg['franquia.dados']}" value="#{item.franquiaDados}"/>
             <t:column headerText="#{msg['duracao.dias']}" value="#{item.duracaoDias}"/>
             <t:column headerText="#{msg['quantidade']}" value="#{item.quantidade}"/>
-            <t:column headerText="#{msg['valor.total']}" value="#{item.moeda.simbolo} #{item.valorTotal}"/>
+            <t:column headerText="#{msg['valor.total']}" value="#{item.valorTotal}"
+                      converter="bigDecimalGridConverter" prefix="#{item.moeda.simbolo} "/>
         </m:crudDataTable>
     </ui:define>
     <ui:define name="editField">

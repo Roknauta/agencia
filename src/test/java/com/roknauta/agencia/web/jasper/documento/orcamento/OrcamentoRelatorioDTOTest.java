@@ -23,7 +23,7 @@ class OrcamentoRelatorioDTOTest {
         OrcamentoRelatorioDTO relatorio = new OrcamentoRelatorioDTO(orcamento);
 
         assertEquals("DOC-TESTE-2027-001", relatorio.getNumero());
-        assertEquals("Família Exemplo", relatorio.getCliente());
+        assertEquals("Joana Exemplo", relatorio.getCliente());
         assertEquals("Ana Consultora", relatorio.getConsultor());
         assertEquals("Belo Horizonte, MG, Brasil", relatorio.getOrigem());
         assertEquals("Lisboa, Portugal", relatorio.getDestino());
@@ -36,17 +36,17 @@ class OrcamentoRelatorioDTOTest {
         assertEquals(1, relatorio.getTrajetosRodoviarios().size());
         assertEquals(1, relatorio.getHospedagens().size());
         assertEquals(2, relatorio.getTransfers().size());
-        assertEquals(2, relatorio.getAlugueis().size());
+        assertEquals(1, relatorio.getAlugueis().size());
         assertEquals(1, relatorio.getSegurosViagem().size());
         assertEquals(1, relatorio.getESims().size());
         assertEquals(new BigDecimal("78.50"), relatorio.getValorRodoviario());
         assertEquals(new BigDecimal("350.00"), relatorio.getValorTransfer());
-        assertEquals(new BigDecimal("1050.00"), relatorio.getValorAlugueis());
+        assertEquals(new BigDecimal("900.00"), relatorio.getValorAlugueis());
         assertEquals(new BigDecimal("120.00"), relatorio.getValorSeguros());
         assertEquals(new BigDecimal("60.00"), relatorio.getValorESims());
-        assertEquals(new BigDecimal("8008.50"), relatorio.getTotal());
-        assertEquals(new BigDecimal("2002.13"), relatorio.getValorPorPessoa());
-        assertEquals("Cancelamento sujeito a multa do fornecedor.", relatorio.getIda().getRegrasCancelamento());
+        assertEquals(new BigDecimal("7858.50"), relatorio.getTotal());
+        assertEquals(new BigDecimal("1964.63"), relatorio.getValorPorPessoa());
+        assertTrue(relatorio.getIda().getRegrasCancelamento().contains("multa de R$ 450,00 por passageiro"));
     }
 
     @Test

@@ -12,8 +12,6 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@AssociationOverride(name = "taxas", joinTable = @JoinTable(name = "aluguel_veiculo_taxas",
-    joinColumns = @JoinColumn(name = "servico_id"), inverseJoinColumns = @JoinColumn(name = "taxa_id")))
 public class AluguelVeiculo extends Servico {
 
     @Column(length = 20)

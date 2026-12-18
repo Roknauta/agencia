@@ -4,12 +4,14 @@ import java.io.IOException;
 import java.util.Map;
 
 import com.roknauta.agencia.domain.documento.Orcamento;
+import com.roknauta.agencia.domain.Cliente;
 import com.roknauta.agencia.domain.documento.StatusOrcamento;
 import com.roknauta.agencia.dto.documento.OrcamentoDTO;
 import com.roknauta.agencia.dto.documento.ViajanteDTO;
 import com.roknauta.agencia.service.mapper.ViajanteMapper;
 import com.roknauta.agencia.repository.documento.ContratoRepository;
 import com.roknauta.agencia.repository.documento.OrcamentoRepository;
+import com.roknauta.agencia.repository.ClienteRepository;
 import com.roknauta.agencia.service.crud.CrudService;
 import com.roknauta.agencia.service.mapper.OrcamentoMapper;
 import com.roknauta.agencia.web.jasper.JasperUtils;
@@ -32,16 +34,18 @@ public class OrcamentoService implements CrudService<OrcamentoDTO> {
     private final OrcamentoRepository repository;
     private final ContratoRepository contratoRepository;
     private final OrcamentoMapper mapper;
+    private final ClienteRepository clienteRepository;
     private final ViajanteMapper viajanteMapper;
     private final ServicoTaxaService servicoTaxaService;
 
     public OrcamentoService(OrcamentoRepository repository, ContratoRepository contratoRepository,
         OrcamentoMapper mapper, TrechoAereoService trechoAereoService, ViajanteMapper viajanteMapper,
-        ServicoTaxaService servicoTaxaService) {
+        ClienteRepository clienteRepository, ServicoTaxaService servicoTaxaService) {
         this.repository = repository;
         this.contratoRepository = contratoRepository;
         this.mapper = mapper;
         this.viajanteMapper = viajanteMapper;
+        this.clienteRepository = clienteRepository;
         this.servicoTaxaService = servicoTaxaService;
     }
 
@@ -63,17 +67,18 @@ public class OrcamentoService implements CrudService<OrcamentoDTO> {
 
     @Transactional(readOnly = true)
     public List<OrcamentoDTO> buscar(OrcamentoDTO filtro) {
-        String cliente = StringUtils.defaultString(StringUtils.trimToNull(filtro.getCliente()));
+        Long clienteId = filtro.getCliente() == null ? null : filtro.getCliente().getId();
+        String numero = StringUtils.defaultString(StringUtils.trimToNull(filtro.getNumero()));
         String destino = StringUtils.defaultString(StringUtils.trimToNull(filtro.getDestino()));
         Long origemId = filtro.getOrigem() == null ? null : filtro.getOrigem().getId();
-        return repository.buscar(cliente, origemId, destino, filtro.getInicio(), filtro.getFim()).stream()
+        return repository.buscar(clienteId, numero, origemId, destino, filtro.getInicio(), filtro.getFim()).stream()
             .map(mapper::toDTO).toList();
     }
 
     @Transactional(readOnly = true)
     public List<OrcamentoDTO> findByTexto(String texto) {
         String filtro = StringUtils.defaultString(StringUtils.trimToNull(texto));
-        return repository.buscar(filtro, null, "", null, null).stream().map(mapper::toDTO).toList();
+        return repository.findByTexto(filtro).stream().map(mapper::toDTO).toList();
     }
 
     @Transactional(readOnly = true)
@@ -103,8 +108,17 @@ public class OrcamentoService implements CrudService<OrcamentoDTO> {
             }
             mapper.updateEntity(dto, entidade);
         }
+        entidade.setCliente(clienteReference(dto));
         resolverTaxas(dto, entidade);
         return mapper.toDTO(repository.save(entidade));
+    }
+
+    private Cliente clienteReference(OrcamentoDTO dto) {
+        if (dto.getCliente() == null || dto.getCliente().getId() == null) {
+            throw new IllegalArgumentException("Selecione o cliente do orçamento.");
+        }
+        return clienteRepository.findById(dto.getCliente().getId())
+            .orElseThrow(() -> new IllegalArgumentException("Cliente não encontrado."));
     }
 
     @Override

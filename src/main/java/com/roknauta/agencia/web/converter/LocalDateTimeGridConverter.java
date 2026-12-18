@@ -13,7 +13,7 @@ import jakarta.faces.convert.FacesConverter;
 @FacesConverter("localDateTimeGridConverter")
 public class LocalDateTimeGridConverter implements Converter<LocalDateTime> {
 
-    private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+    private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     @Override
     public LocalDateTime getAsObject(FacesContext context, UIComponent component, String value) {
@@ -24,7 +24,7 @@ public class LocalDateTimeGridConverter implements Converter<LocalDateTime> {
             return LocalDateTime.parse(value, FORMATO);
         } catch (RuntimeException e) {
             throw new ConverterException(new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                "Data e hora inválidas. Use o formato dd-MM-yyyy HH:mm.", null), e);
+                "Data e hora inválidas. Use o formato dd/MM/yyyy HH:mm.", null), e);
         }
     }
 

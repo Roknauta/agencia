@@ -19,6 +19,7 @@ public abstract class ServicoDTO extends BaseDTO {
     private List<TaxaDTO> taxas = new ArrayList<>();
     private String regrasAlteracao;
     private String regrasCancelamento;
+    private String reembolso;
     private String observacoes;
 
     public BigDecimal getValorTotal() {

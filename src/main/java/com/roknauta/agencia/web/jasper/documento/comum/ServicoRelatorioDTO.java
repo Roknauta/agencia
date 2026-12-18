@@ -23,6 +23,7 @@ public abstract class ServicoRelatorioDTO {
     private BigDecimal valorTotal;
     private String regrasAlteracao;
     private String regrasCancelamento;
+    private String reembolso;
     private String observacoes;
 
     protected ServicoRelatorioDTO(ServicoDTO servico) {
@@ -35,6 +36,7 @@ public abstract class ServicoRelatorioDTO {
         valorTotal = servico.getValorTotal();
         regrasAlteracao = servico.getRegrasAlteracao();
         regrasCancelamento = servico.getRegrasCancelamento();
+        reembolso = servico.getReembolso();
         observacoes = servico.getObservacoes();
         if (servico.getTaxas() != null) {
             taxas = servico.getTaxas().stream().filter(java.util.Objects::nonNull).map(TaxaRelatorioDTO::new).toList();
@@ -82,6 +84,7 @@ public abstract class ServicoRelatorioDTO {
         StringBuilder resumo = new StringBuilder();
         adicionarCondicao(resumo, "Alterações", regrasAlteracao);
         adicionarCondicao(resumo, "Cancelamento", regrasCancelamento);
+        adicionarCondicao(resumo, "Reembolso", reembolso);
         adicionarCondicao(resumo, "Observações", observacoes);
         return resumo.toString();
     }
@@ -115,7 +118,7 @@ public abstract class ServicoRelatorioDTO {
     public List<AtributoRelatorioDTO> getCondicoesRelatorio() {
         return AtributoRelatorioDTO.lista(AtributoRelatorioDTO.campo("Alterações", regrasAlteracao),
             AtributoRelatorioDTO.campo("Cancelamento", regrasCancelamento),
-            AtributoRelatorioDTO.campo("Observações", observacoes));
+            AtributoRelatorioDTO.campo("Reembolso", reembolso), AtributoRelatorioDTO.campo("Observações", observacoes));
     }
 
     private static String dinheiro(BigDecimal valor, String simbolo, java.text.NumberFormat formato) {

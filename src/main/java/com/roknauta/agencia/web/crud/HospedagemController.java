@@ -28,6 +28,29 @@ public class HospedagemController extends ServicoControllerBase<HospedagemDTO, H
         return RegimeHospedagem.values();
     }
 
+    @Override
+    public void novo() {
+        super.novo();
+        preencherDatasDaViagem();
+    }
+
+    @Override
+    protected void aoSelecionarOrcamento() {
+        preencherDatasDaViagem();
+    }
+
+    private void preencherDatasDaViagem() {
+        if (editForm == null || orcamento == null) {
+            return;
+        }
+        if (orcamento.getInicio() != null) {
+            editForm.setCheckIn(orcamento.getInicio().atStartOfDay());
+        }
+        if (orcamento.getFim() != null) {
+            editForm.setCheckOut(orcamento.getFim().atStartOfDay());
+        }
+    }
+
     public void adicionarFoto(FileUploadEvent event) {
         FotoHospedagemDTO foto = new FotoHospedagemDTO();
         foto.setConteudo(event.getFile().getContent());
@@ -36,6 +59,11 @@ public class HospedagemController extends ServicoControllerBase<HospedagemDTO, H
 
     public void removerFoto(int indice) {
         editForm.getFotos().remove(indice);
+    }
+
+    @Override
+    protected Long localizarOrcamento(Long idServico) {
+        return service.findIdByHospedagem(idServico);
     }
 
     @Override
