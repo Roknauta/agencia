@@ -15,12 +15,14 @@
                         completeMethod="#{aeroportoController.completeAeroporto}"
                         var="aeroporto" itemLabel="#{aeroporto.getCidadeAndIata()}"
                         itemValue="#{aeroporto}" converter="#{aeroportoConverter}"
+                        placeholder="#{msg['aeroporto.pesquisa.placeholder']}"
                         required="false" minQueryLength="1"/>
         <m:autoComplete id="destino" label="#{msg['campo.destino']}"
                         value="#{vooController.searchForm.destino}"
                         completeMethod="#{aeroportoController.completeAeroporto}"
                         var="aeroporto" itemLabel="#{aeroporto.getCidadeAndIata()}"
                         itemValue="#{aeroporto}" converter="#{aeroportoConverter}"
+                        placeholder="#{msg['aeroporto.pesquisa.placeholder']}"
                         required="false" minQueryLength="1"/>
         <m:datePicker id="dataReferencia" label="#{msg['data.referencia']}"
                       value="#{vooController.searchForm.dataReferencia}"/>
@@ -55,12 +57,14 @@
                             completeMethod="#{aeroportoController.completeAeroporto}"
                             var="aeroporto" itemLabel="#{aeroporto.getCidadeAndIata()}"
                             itemValue="#{aeroporto}" converter="#{aeroportoConverter}"
+                            placeholder="#{msg['aeroporto.pesquisa.placeholder']}"
                             required="true" minQueryLength="1"/>
             <m:autoComplete id="destino" label="#{msg['campo.destino']}"
                             value="#{vooController.editForm.destino}"
                             completeMethod="#{aeroportoController.completeAeroporto}"
                             var="aeroporto" itemLabel="#{aeroporto.getCidadeAndIata()}"
                             itemValue="#{aeroporto}" converter="#{aeroportoConverter}"
+                            placeholder="#{msg['aeroporto.pesquisa.placeholder']}"
                             required="true" minQueryLength="1"/>
             <m:datePicker id="partida" label="#{msg['campo.partida']}"
                           value="#{vooController.editForm.partida}" required="true"

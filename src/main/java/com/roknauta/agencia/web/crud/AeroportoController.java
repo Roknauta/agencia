@@ -22,7 +22,7 @@ public class AeroportoController extends CrudControllerBase<AeroportoDTO, Aeropo
         return Msg.get("aeroporto");
     }
 
-    public List<AeroportoDTO> completeAeroporto(String nome) {
-        return service.findByNome(nome);
+    public List<AeroportoDTO> completeAeroporto(String texto) {
+        return service.findByNomeOuCodigoIata(texto);
     }
 }

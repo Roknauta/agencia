@@ -17,7 +17,7 @@
                                 converter="#{vooConverter}" required="true"/>
                 <m:datePicker id="dataPartida" label="#{msg['campo.partida']}" value="#{trajetoAereoController.trechoForm.dataPartida}" required="true">
                     <p:ajax event="dateSelect" listener="#{trajetoAereoController.dataPartidaSelecionada}"
-                            process="@this" update="@form"/>
+                            process="@this" update=":trechoForm:dataChegada:input"/>
                 </m:datePicker>
                 <m:datePicker id="dataChegada" label="#{msg['campo.chegada']}" value="#{trajetoAereoController.trechoForm.dataChegada}" required="true"/>
                 <m:inputText id="tarifa" label="#{msg['tarifa.aerea']}" value="#{trajetoAereoController.trechoForm.tarifaAerea}"
